@@ -1,0 +1,41 @@
+import 'package:evently_app_c21/core/config/theme/app_colors.dart';
+import 'package:evently_app_c21/models/category_model.dart';
+import 'package:flutter/material.dart';
+
+class TabItem extends StatelessWidget {
+  final bool isSelected;
+  final CategoryModel categoryModel;
+
+  const TabItem({
+    super.key,
+    required this.categoryModel,
+    required this.isSelected,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      padding: .symmetric(horizontal: 16, vertical: 8),
+      decoration: BoxDecoration(
+        borderRadius: .circular(16),
+        color: isSelected ? theme.primaryColor : AppColors.white,
+      ),
+      alignment: .center,
+      child: Row(
+        spacing: 8,
+        mainAxisAlignment: .center,
+        children: [
+          Icon(categoryModel.icon, size: 24, color: isSelected ? AppColors.white : theme.primaryColor),
+          Text(
+            categoryModel.title,
+            style: theme.textTheme.bodyLarge!.copyWith(
+              color: isSelected ? AppColors.white : AppColors.mainTextColor,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
