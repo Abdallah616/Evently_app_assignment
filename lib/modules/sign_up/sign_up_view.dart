@@ -1,10 +1,222 @@
+import 'package:evently_app_c21/core/config/routing/app_routing_name.dart';
+import 'package:evently_app_c21/core/config/theme/app_colors.dart';
+import 'package:evently_app_c21/core/extension/padding_ext.dart';
+import 'package:evently_app_c21/core/firebase_utils/firebase_auth_service.dart';
+import 'package:evently_app_c21/core/gen/assets.gen.dart';
+import 'package:evently_app_c21/core/widgets/app_button_widget.dart';
+import 'package:evently_app_c21/core/widgets/app_text_form_field.dart';
+import 'package:evently_app_c21/main.dart';
+import 'package:evently_app_c21/models/auth_data_request.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bounceable/flutter_bounceable.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 
-class SignUpView extends StatelessWidget {
-  const SignUpView({Key? key}) : super(key: key);
+class SignUpView extends StatefulWidget {
+  const SignUpView({super.key});
+
+  @override
+  State<SignUpView> createState() => _SignUpViewState();
+}
+
+class _SignUpViewState extends State<SignUpView> {
+  final _formKey = GlobalKey<FormState>();
+  final _nameController = TextEditingController(text: 'hossam');
+  final _emailController = TextEditingController(text: "hossam@example.com");
+  final _passwordController = TextEditingController(text: "Hossam123!");
+  final _confirmPasswordController = TextEditingController(text: "Hossam123!");
 
   @override
   Widget build(BuildContext context) {
-    return Container();
+    final theme = Theme.of(context);
+    return Scaffold(
+      appBar: AppBar(
+        title: Assets.images.eventlyLogo.image(width: 145),
+        leading: SizedBox(),
+      ),
+      body: SingleChildScrollView(
+        child: Form(
+          key: _formKey,
+          child: Column(
+            spacing: 24,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              SizedBox(height: 30),
+              Text("Create your account", style: theme.textTheme.headlineSmall),
+              Column(
+                spacing: 16,
+                children: [
+                  AppTextFormField(
+                    controller: _nameController,
+                    hintText: "Enter your name",
+                    prefixIcon: Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: Assets.icons.userIcn.svg(),
+                    ),
+                    validator: (value) {
+                      if (value == null || value.trim().isEmpty) {
+                        return "Name is required";
+                      }
+                      return null;
+                    },
+                  ),
+                  AppTextFormField(
+                    controller: _emailController,
+                    hintText: "Enter your email",
+                    prefixIcon: Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: Assets.icons.smsIcn.svg(),
+                    ),
+                    validator: (value) {
+                      if (value == null || value.trim().isEmpty) {
+                        return "Email is required";
+                      }
+                      final emailRegex = RegExp(
+                        r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$',
+                      );
+                      if (!emailRegex.hasMatch(value)) {
+                        return "Invalid email format";
+                      }
+                      return null;
+                    },
+                  ),
+                  AppTextFormField(
+                    controller: _passwordController,
+                    isPassword: true,
+                    hintText: "Enter your password",
+                    maxLines: 1,
+                    prefixIcon: Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: Assets.icons.lockIcn.svg(),
+                    ),
+                    validator: (value) {
+                      if (value == null || value.trim().isEmpty) {
+                        return "Password is required";
+                      }
+                      final passwordRegex = RegExp(
+                        r'^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&#^()_\-+=])[A-Za-z\d@$!%*?&#^()_\-+=]{8,}$',
+                      );
+                      if (!passwordRegex.hasMatch(value)) {
+                        return "Password must be at least 8 characters long and contain at least one uppercase letter, one lowercase letter, one digit, and one special character.";
+                      }
+                      return null;
+                    },
+                  ),
+                  AppTextFormField(
+                    controller: _confirmPasswordController,
+                    isPassword: true,
+                    hintText: "confirm your password",
+                    maxLines: 1,
+                    prefixIcon: Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: Assets.icons.lockIcn.svg(),
+                    ),
+                    validator: (value) {
+                      if (value == null || value.trim().isEmpty) {
+                        return "Password is required";
+                      }
+                      if (value != _passwordController.text) {
+                        return "Passwords do not match";
+                      }
+                      return null;
+                    },
+                  ),
+                ],
+              ),
+              AppButtonWidget(
+                onPressed: () async {
+                  if (_formKey.currentState!.validate()) {
+                    // Handle form submission here
+                    final dataRequest = AuthDataRequest(
+                      email: _emailController.text,
+                      password: _passwordController.text,
+                    );
+
+                    EasyLoading.show();
+                    final response = await FirebaseAuthService.signUp(
+                      dataRequest,
+                    );
+
+                    EasyLoading.dismiss();
+
+                    if (response == true) {
+                      navigatorKey.currentState!.pushNamedAndRemoveUntil(
+                        AppRoutingNames.layout,
+                        (route) => false,
+                      );
+                    }
+                  }
+                },
+                child: Text(
+                  "Sign up",
+                  style: theme.textTheme.titleLarge?.copyWith(
+                    color: AppColors.white,
+                  ),
+                ),
+              ),
+              RichText(
+                textAlign: TextAlign.center,
+                text: TextSpan(
+                  children: [
+                    TextSpan(
+                      text: "Already have an account ? ",
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: AppColors.secTextColor,
+                      ),
+                    ),
+                    WidgetSpan(
+                      child: Bounceable(
+                        onTap: () {
+                          Navigator.pop(context);
+                        },
+                        child: Text(
+                          "Login",
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            color: AppColors.primary,
+                            decoration: TextDecoration.underline,
+                            decorationThickness: 2,
+                            decorationColor: AppColors.primary,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Row(
+                spacing: 10,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Expanded(child: Divider(color: AppColors.stroke)),
+                  Text(
+                    "OR",
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      color: AppColors.primary,
+                    ),
+                  ),
+                  Expanded(child: Divider(color: AppColors.stroke)),
+                ],
+              ),
+              AppButtonWidget(
+                backgroundColor: AppColors.white,
+                onPressed: () {},
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  spacing: 8,
+                  children: [
+                    Assets.icons.googleIcn.image(width: 24, height: 24),
+                    Text(
+                      "Sign up with Google",
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        color: AppColors.primary,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ).setHorizontalPadding(context, 20, enableMediaQuery: false),
+        ),
+      ),
+    );
   }
 }

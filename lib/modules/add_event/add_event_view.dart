@@ -1,0 +1,293 @@
+import 'package:evently_app_c21/core/config/theme/app_colors.dart';
+import 'package:evently_app_c21/core/extension/padding_ext.dart';
+import 'package:evently_app_c21/core/firebase_utils/firestore_services.dart';
+import 'package:evently_app_c21/core/services/snackbar_service.dart';
+import 'package:evently_app_c21/core/widgets/app_arrow_back_widget.dart';
+import 'package:evently_app_c21/core/widgets/app_button_widget.dart';
+import 'package:evently_app_c21/core/widgets/app_text_form_field.dart';
+import 'package:evently_app_c21/data_source/category_data.dart';
+import 'package:evently_app_c21/main.dart';
+import 'package:evently_app_c21/models/event_data_model.dart';
+import 'package:evently_app_c21/modules/add_event/widgets/tab_item.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bounceable/flutter_bounceable.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:intl/intl.dart';
+
+class AddEventView extends StatefulWidget {
+  const AddEventView({super.key});
+
+  @override
+  State<AddEventView> createState() => _AddEventViewState();
+}
+
+class _AddEventViewState extends State<AddEventView> {
+  final _formKey = GlobalKey<FormState>();
+  final TextEditingController _titleController = TextEditingController();
+  final TextEditingController _descriptionController = TextEditingController();
+
+  DateTime? selectedDateTime;
+  TimeOfDay? selectedTime;
+
+  int selectedIndex = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return Scaffold(
+      appBar: AppBar(
+        centerTitle: true,
+        leading: AppArrowBackWidget(),
+        title: Text("Add Event"),
+      ),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          child: Form(
+            key: _formKey,
+            child: Column(
+              spacing: 16,
+              children: [
+                /// Category Card
+                Container(
+                  height: 195,
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    border: Border.all(color: AppColors.stroke),
+                    borderRadius: BorderRadius.circular(16),
+                    image: DecorationImage(
+                      image: AssetImage(
+                        CategoryData.categories[selectedIndex].image,
+                      ),
+                    ),
+                  ),
+                ).setHorizontalPadding(context, 20, enableMediaQuery: false),
+
+                /// Tab Bar
+                DefaultTabController(
+                  length: CategoryData.categories.length,
+                  child: TabBar(
+                    onTap: (index) {
+                      setState(() {
+                        selectedIndex = index;
+                      });
+                    },
+                    overlayColor: WidgetStateProperty.all(Colors.transparent),
+                    isScrollable: true,
+                    tabAlignment: .start,
+                    padding: .symmetric(horizontal: 16),
+                    labelPadding: .symmetric(horizontal: 4),
+                    dividerHeight: 0,
+                    indicator: BoxDecoration(),
+                    tabs: CategoryData.categories.map((category) {
+                      return TabItem(
+                        categoryModel: category,
+                        isSelected:
+                            selectedIndex ==
+                            CategoryData.categories.indexOf(category),
+                      );
+                    }).toList(),
+                  ),
+                ),
+
+                /// Event Form
+                Column(
+                  spacing: 8,
+                  crossAxisAlignment: .start,
+                  children: [
+                    Text(
+                      "Title",
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        color: AppColors.mainTextColor,
+                      ),
+                    ),
+                    AppTextFormField(
+                      controller: _titleController,
+                      hintText: "Event Title",
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return "Title is required";
+                        }
+                        return null;
+                      },
+                    ),
+                  ],
+                ).setHorizontalPadding(context, 20, enableMediaQuery: false),
+                Column(
+                  spacing: 8,
+                  crossAxisAlignment: .start,
+                  children: [
+                    Text(
+                      "Description ",
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        color: AppColors.mainTextColor,
+                      ),
+                    ),
+                    AppTextFormField(
+                      controller: _descriptionController,
+                      maxLines: 5,
+                      hintText: "Event Description....",
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return "Description is required";
+                        }
+                        return null;
+                      },
+                    ),
+                  ],
+                ).setHorizontalPadding(context, 20, enableMediaQuery: false),
+
+                /// Event Date
+                Row(
+                  spacing: 8,
+                  children: [
+                    Icon(
+                      Icons.edit_calendar_outlined,
+                      size: 24,
+                      color: theme.primaryColor,
+                    ),
+                    Text(
+                      "Event Date",
+                      style: theme.textTheme.bodyLarge?.copyWith(
+                        color: AppColors.mainTextColor,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    Spacer(),
+                    Bounceable(
+                      onTap: () {
+                        showDatePicker(
+                          context: context,
+                          firstDate: DateTime.now(),
+                          lastDate: DateTime.now().add(Duration(days: 765)),
+                        ).then((value) {
+                          setState(() {
+                            selectedDateTime = value;
+                          });
+                        });
+                      },
+                      child: Text(
+                        selectedDateTime == null
+                            ? "Choose date"
+                            : DateFormat(
+                                "dd MMM yyyy",
+                              ).format(selectedDateTime!),
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: theme.primaryColor,
+                          decoration: .underline,
+                          decorationColor: theme.primaryColor,
+                        ),
+                      ),
+                    ),
+                  ],
+                ).setHorizontalPadding(context, 20, enableMediaQuery: false),
+                Row(
+                  spacing: 8,
+                  children: [
+                    Icon(
+                      Icons.watch_later_outlined,
+                      size: 24,
+                      color: theme.primaryColor,
+                    ),
+                    Text(
+                      "Event Time",
+                      style: theme.textTheme.bodyLarge?.copyWith(
+                        color: AppColors.mainTextColor,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    Spacer(),
+                    Bounceable(
+                      onTap: () {
+                        showTimePicker(
+                          context: context,
+                          initialTime: TimeOfDay.now(),
+                        ).then((value) {
+                          setState(() {
+                            selectedTime = value;
+                          });
+                        });
+                      },
+                      child: Text(
+                        selectedTime == null
+                            ? "Choose time"
+                            : DateFormat("hh:mm a").format(
+                                DateTime(
+                                  2000,
+                                  1,
+                                  1,
+                                  selectedTime!.hour,
+                                  selectedTime!.minute,
+                                ),
+                              ),
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: theme.primaryColor,
+                          decoration: .underline,
+                          decorationColor: theme.primaryColor,
+                        ),
+                      ),
+                    ),
+                  ],
+                ).setHorizontalPadding(context, 20, enableMediaQuery: false),
+
+                /// Button
+                AppButtonWidget(
+                  onPressed: () {
+                    if (_formKey.currentState!.validate()) {
+                      if (selectedDateTime == null || selectedTime == null) {
+                        return;
+                      }
+                      var data = EventDataModel(
+                        categoryID: CategoryData.categories[selectedIndex].id,
+                        title: _titleController.text,
+                        description: _descriptionController.text,
+                        selectedDate: selectedDateTime!,
+                        // selectedTime: selectedTime!,
+                      );
+
+                      /// json
+                      /// send data for database
+                      ///
+
+                      EasyLoading.show();
+                      FirestoreServices.addNewEvent(data).then((value) {
+                        if (value) {
+                          EasyLoading.dismiss();
+                          SnackBarService.showSuccessMessage(
+                            "Event added successfully",
+                          );
+                          navigatorKey.currentState!.pop();
+                        } else {
+                          EasyLoading.dismiss();
+                          SnackBarService.showErrorMessage(
+                            "Failed to add event",
+                          );
+                        }
+                      });
+                    }
+                  },
+                  child: Text(
+                    "Add Event",
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      color: AppColors.white,
+                    ),
+                  ),
+                ).setHorizontalPadding(context, 20, enableMediaQuery: false),
+                SizedBox(height: 16),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  void getDate() async {
+    DateTime? currentDate = await showDatePicker(
+      context: context,
+      firstDate: DateTime.now(),
+      lastDate: DateTime.now().add(Duration(days: 765)),
+    );
+  }
+}
