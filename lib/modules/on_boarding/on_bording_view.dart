@@ -9,10 +9,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:provider/provider.dart';
 
-/// localization
-/// dark theme
-/// state management
-///
 class OnBoardingView extends StatelessWidget {
   const OnBoardingView({super.key});
 
@@ -21,6 +17,13 @@ class OnBoardingView extends StatelessWidget {
     final theme = Theme.of(context);
     final local = AppLocalizations.of(context)!;
     final provider = Provider.of<SettingsProvider>(context);
+    final isDark = provider.isDark();
+    final isEn = provider.currentLanguage == 'en';
+
+    final inactiveChipBg = isDark
+        ? AppColors.scaffoldBackgroundDark
+        : AppColors.white;
+    final chipBorderColor = isDark ? AppColors.strokeDark : AppColors.stroke;
 
     return Scaffold(
       body: SafeArea(
@@ -28,8 +31,11 @@ class OnBoardingView extends StatelessWidget {
           child: Column(
             spacing: 24,
             children: [
-              Assets.images.eventlyLogo.image(height: 30, color: Colors.white),
-              Assets.images.onBoardingImg.image(color: Colors.white),
+              Assets.images.eventlyLogo.image(
+                height: 30,
+                color: theme.primaryColor,
+              ),
+              Assets.images.onBoardingImg.image(),
               Column(
                 spacing: 16,
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -44,51 +50,57 @@ class OnBoardingView extends StatelessWidget {
               Row(
                 children: [
                   Text(local.language, style: theme.textTheme.titleMedium),
-                  Spacer(),
+                  const Spacer(),
                   Bounceable(
-                    onTap: () {
-                      provider.setCurrentLanguage("en");
-                    },
+                    onTap: () => provider.setCurrentLanguage('en'),
                     child: Container(
                       height: 35,
                       alignment: Alignment.center,
-                      padding: EdgeInsets.symmetric(
+                      padding: const EdgeInsets.symmetric(
                         horizontal: 16,
                         vertical: 5.5,
                       ),
                       decoration: BoxDecoration(
-                        color: theme.primaryColor,
+                        color: isEn ? theme.primaryColor : inactiveChipBg,
                         borderRadius: BorderRadius.circular(8),
+                        border: Border.all(
+                          color: isEn ? theme.primaryColor : chipBorderColor,
+                        ),
                       ),
                       child: Text(
-                        "English",
+                        'English',
                         style: theme.textTheme.bodyMedium?.copyWith(
-                          color: AppColors.white,
+                          color: isEn
+                              ? AppColors.white
+                              : (isDark ? AppColors.white : theme.primaryColor),
                           fontWeight: FontWeight.w600,
                         ),
                       ),
                     ),
                   ),
-                  SizedBox(width: 8),
+                  const SizedBox(width: 8),
                   Bounceable(
-                    onTap: () {
-                      provider.setCurrentLanguage("ar");
-                    },
+                    onTap: () => provider.setCurrentLanguage('ar'),
                     child: Container(
                       height: 35,
                       alignment: Alignment.center,
-                      padding: EdgeInsets.symmetric(
+                      padding: const EdgeInsets.symmetric(
                         horizontal: 16,
                         vertical: 5.5,
                       ),
                       decoration: BoxDecoration(
-                        color: AppColors.white,
+                        color: !isEn ? theme.primaryColor : inactiveChipBg,
                         borderRadius: BorderRadius.circular(8),
+                        border: Border.all(
+                          color: !isEn ? theme.primaryColor : chipBorderColor,
+                        ),
                       ),
                       child: Text(
-                        "Arabic",
+                        'Arabic',
                         style: theme.textTheme.bodyMedium?.copyWith(
-                          color: theme.primaryColor,
+                          color: !isEn
+                              ? AppColors.white
+                              : (isDark ? AppColors.white : theme.primaryColor),
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -99,53 +111,61 @@ class OnBoardingView extends StatelessWidget {
               Row(
                 children: [
                   Text(local.theme, style: theme.textTheme.titleMedium),
-                  Spacer(),
+                  const Spacer(),
                   Bounceable(
-                    onTap: () {
-                      provider.setCurrentTheme(ThemeMode.light);
-                    },
+                    onTap: () => provider.setCurrentTheme(ThemeMode.light),
                     child: Container(
                       height: 35,
                       alignment: Alignment.center,
-                      padding: EdgeInsets.symmetric(
+                      padding: const EdgeInsets.symmetric(
                         horizontal: 16,
                         vertical: 4,
                       ),
                       decoration: BoxDecoration(
-                        color: theme.primaryColor,
+                        color: !isDark ? theme.primaryColor : inactiveChipBg,
                         borderRadius: BorderRadius.circular(8),
+                        border: Border.all(
+                          color: !isDark ? theme.primaryColor : chipBorderColor,
+                        ),
                       ),
-                      child: Assets.icons.sunIcn.svg(),
+                      child: Assets.icons.sunIcn.svg(
+                        colorFilter: ColorFilter.mode(
+                          !isDark ? AppColors.white : theme.primaryColor,
+                          BlendMode.srcIn,
+                        ),
+                      ),
                     ),
                   ),
-                  SizedBox(width: 8),
+                  const SizedBox(width: 8),
                   Bounceable(
-                    onTap: () {
-                      provider.setCurrentTheme(ThemeMode.dark);
-                    },
+                    onTap: () => provider.setCurrentTheme(ThemeMode.dark),
                     child: Container(
                       height: 35,
                       alignment: Alignment.center,
-                      padding: EdgeInsets.symmetric(
+                      padding: const EdgeInsets.symmetric(
                         horizontal: 16,
                         vertical: 4,
                       ),
                       decoration: BoxDecoration(
-                        color: AppColors.white,
+                        color: isDark ? theme.primaryColor : inactiveChipBg,
                         borderRadius: BorderRadius.circular(8),
+                        border: Border.all(
+                          color: isDark ? theme.primaryColor : chipBorderColor,
+                        ),
                       ),
-                      child: Assets.icons.moonIcn.svg(),
+                      child: Assets.icons.moonIcn.svg(
+                        colorFilter: ColorFilter.mode(
+                          isDark ? AppColors.white : theme.primaryColor,
+                          BlendMode.srcIn,
+                        ),
+                      ),
                     ),
                   ),
                 ],
               ),
               AppButtonWidget(
                 onPressed: () {
-                  Navigator.pushNamedAndRemoveUntil(
-                    context,
-                    AppRoutingNames.login,
-                    (route) => false,
-                  );
+                  Navigator.pushNamed(context, AppRoutingNames.onBoardingIntro);
                 },
                 child: Text(
                   local.lets_start,
