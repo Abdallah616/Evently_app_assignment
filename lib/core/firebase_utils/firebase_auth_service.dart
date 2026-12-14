@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:evently_app_c21/core/services/snackbar_service.dart';
 import 'package:evently_app_c21/models/auth_data_request.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 
 abstract class FirebaseAuthService {
   /// email and password
@@ -12,7 +13,6 @@ abstract class FirebaseAuthService {
         email: data.email,
         password: data.password,
       );
-
 
       return Future.value(true);
     } on FirebaseAuthException catch (e) {
@@ -45,6 +45,11 @@ abstract class FirebaseAuthService {
             email: data.email,
             password: data.password,
           );
+      if (data.name != null && data.name!.isNotEmpty) {
+        await credential.user?.updateDisplayName(data.name);
+        await credential.user?.reload();
+      }
+
       return Future.value(true);
     } on FirebaseAuthException catch (e) {
       if (e.code == 'weak-password') {
@@ -58,6 +63,53 @@ abstract class FirebaseAuthService {
     } catch (e) {
       SnackBarService.showErrorMessage('An error occurred while signing up.');
       return Future.value(false);
+    }
+  }
+
+  static Future<bool> signInWithGoogle() async {
+    try {
+      final GoogleSignInAccount googleUser = await GoogleSignIn.instance
+          .authenticate();
+
+      final GoogleSignInAuthentication googleAuth = googleUser.authentication;
+
+      if (googleAuth.idToken == null) {
+        SnackBarService.showErrorMessage(
+          'Failed to retrieve Google authentication token.',
+        );
+        return false;
+      }
+
+      final OAuthCredential credential = GoogleAuthProvider.credential(
+        idToken: googleAuth.idToken,
+      );
+
+      await FirebaseAuth.instance.signInWithCredential(credential);
+      return true;
+    } on GoogleSignInException catch (e) {
+      if (e.code == GoogleSignInExceptionCode.canceled) {
+        // User dismissed the account picker; exit silently
+        return false;
+      }
+      SnackBarService.showErrorMessage(
+        'Google sign-in failed. Please try again.',
+      );
+      return false;
+    } on FirebaseAuthException catch (e) {
+      if (e.code == 'account-exists-with-different-credential') {
+        SnackBarService.showErrorMessage(
+          'An account already exists with this email using a different sign-in method.',
+        );
+      } else {
+        SnackBarService.showErrorMessage(e.message ?? e.code);
+      }
+      return false;
+    } catch (e) {
+      log(e.toString(), name: 'googleSignInError');
+      SnackBarService.showErrorMessage(
+        'An error occurred while signing in with Google.',
+      );
+      return false;
     }
   }
 }

@@ -6,10 +6,11 @@ import 'package:evently_app_c21/data_source/category_data.dart';
 import 'package:evently_app_c21/models/event_data_model.dart';
 import 'package:evently_app_c21/modules/add_event/widgets/tab_item.dart';
 import 'package:evently_app_c21/modules/layout/widgets/event_card_item.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 class HomeView extends StatefulWidget {
-  const HomeView({Key? key}) : super(key: key);
+  const HomeView({super.key});
 
   @override
   State<HomeView> createState() => _HomeViewState();
@@ -21,6 +22,11 @@ class _HomeViewState extends State<HomeView> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final user = FirebaseAuth.instance.currentUser;
+    final userName =
+        (user?.displayName != null && user!.displayName!.trim().isNotEmpty)
+        ? user.displayName!
+        : (user?.email?.split('@').first ?? 'User');
     return SafeArea(
       child: Column(
         spacing: 24,
@@ -57,7 +63,7 @@ class _HomeViewState extends State<HomeView> {
                 ],
               ).setHorizontalPadding(context, 16, enableMediaQuery: false),
               Text(
-                "Hossam Bakry",
+                userName,
                 style: theme.textTheme.titleLarge?.copyWith(
                   color: AppColors.mainTextColor,
                 ),

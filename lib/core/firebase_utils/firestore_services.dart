@@ -1,7 +1,10 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:evently_app_c21/models/event_data_model.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 abstract class FirestoreServices {
+  static String? get _currentUserId => FirebaseAuth.instance.currentUser?.uid;
+
   /// 1- Firebase
   /// 2- Firestore
   /// CRUD
@@ -27,6 +30,7 @@ abstract class FirestoreServices {
       var collectionRef = _getCollectionRef();
       var docRef = collectionRef.doc();
       data.eventID = docRef.id;
+      data.userID = _currentUserId;
       await docRef.set(data);
       return Future.value(true);
     } catch (error) {
@@ -38,10 +42,9 @@ abstract class FirestoreServices {
   static Future<List<EventDataModel>> getDataFromFirestore(
     String categoryID,
   ) async {
-    final collectionRef = _getCollectionRef().where(
-      "categoryID",
-      isEqualTo: categoryID,
-    );
+    final collectionRef = _getCollectionRef()
+        .where("userID", isEqualTo: _currentUserId)
+        .where("categoryID", isEqualTo: categoryID);
     final data = await collectionRef.get();
 
     List<EventDataModel> events = [];
@@ -56,20 +59,18 @@ abstract class FirestoreServices {
   static Stream<QuerySnapshot<EventDataModel>> getStreamDataFromFirestore(
     String categoryID,
   ) {
-    final collectionRef = _getCollectionRef().where(
-      "categoryID",
-      isEqualTo: categoryID,
-    );
+    final collectionRef = _getCollectionRef()
+        .where("userID", isEqualTo: _currentUserId)
+        .where("categoryID", isEqualTo: categoryID);
     return collectionRef.snapshots();
   }
 
   /// read data from firestore [Read]
   static Stream<QuerySnapshot<EventDataModel>>
   getStreamFavoriteDataFromFirestore() {
-    final collectionRef = _getCollectionRef().where(
-      "isFavorite",
-      isEqualTo: true,
-    );
+    final collectionRef = _getCollectionRef()
+        .where("userID", isEqualTo: _currentUserId)
+        .where("isFavorite", isEqualTo: true);
     return collectionRef.snapshots();
   }
 
