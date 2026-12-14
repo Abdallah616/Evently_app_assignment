@@ -160,7 +160,18 @@ class _SignInViewState extends State<SignInView> {
               SizedBox(height: 12),
               AppButtonWidget(
                 backgroundColor: AppColors.white,
-                onPressed: () {},
+                onPressed: () async {
+                  EasyLoading.show();
+                  final response = await FirebaseAuthService.signInWithGoogle();
+                  EasyLoading.dismiss();
+
+                  if (response) {
+                    navigatorKey.currentState!.pushNamedAndRemoveUntil(
+                      AppRoutingNames.layout,
+                      (route) => false,
+                    );
+                  }
+                },
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   spacing: 8,

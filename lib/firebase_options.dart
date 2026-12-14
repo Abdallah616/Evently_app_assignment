@@ -62,6 +62,8 @@ class DefaultFirebaseOptions {
     messagingSenderId: '26570186375',
     projectId: 'evently-app-9858d',
     storageBucket: 'evently-app-9858d.firebasestorage.app',
+    androidClientId: '26570186375-715s4ccrc4ea3h56oep1ulf1lapb1aul.apps.googleusercontent.com',
+    iosClientId: '26570186375-sv9saqkihvmhke1i8d64h1dodf22p1cm.apps.googleusercontent.com',
     iosBundleId: 'com.Route.c21.eventlyAppC21',
   );
 }

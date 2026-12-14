@@ -2,6 +2,7 @@ class EventDataModel {
   static String get COLLECTION_NAME => '"EventsCollection"';
 
   String? eventID;
+  String? userID;
   String categoryID;
   String title;
   String description;
@@ -10,6 +11,7 @@ class EventDataModel {
 
   EventDataModel({
     this.eventID,
+    this.userID,
     required this.title,
     required this.categoryID,
     required this.description,
@@ -26,6 +28,7 @@ class EventDataModel {
   factory EventDataModel.fromFirestore(Map<String, dynamic> data) {
     return EventDataModel(
       eventID: data['eventID'],
+      userID: data['userID'],
       categoryID: data['categoryID'],
       title: data['title'],
       description: data['description'],
@@ -37,6 +40,7 @@ class EventDataModel {
   Map<String, dynamic> toFirestore() {
     return {
       'eventID': eventID,
+      'userID': userID,
       'categoryID': categoryID,
       'title': title,
       'description': description,

@@ -20,10 +20,10 @@ class SignUpView extends StatefulWidget {
 
 class _SignUpViewState extends State<SignUpView> {
   final _formKey = GlobalKey<FormState>();
-  final _nameController = TextEditingController(text: 'hossam');
-  final _emailController = TextEditingController(text: "hossam@example.com");
-  final _passwordController = TextEditingController(text: "Hossam123!");
-  final _confirmPasswordController = TextEditingController(text: "Hossam123!");
+  final _nameController = TextEditingController();
+  final _emailController = TextEditingController();
+  final _passwordController = TextEditingController();
+  final _confirmPasswordController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -127,6 +127,7 @@ class _SignUpViewState extends State<SignUpView> {
                   if (_formKey.currentState!.validate()) {
                     // Handle form submission here
                     final dataRequest = AuthDataRequest(
+                      name: _nameController.text.trim(),
                       email: _emailController.text,
                       password: _passwordController.text,
                     );
@@ -198,7 +199,18 @@ class _SignUpViewState extends State<SignUpView> {
               ),
               AppButtonWidget(
                 backgroundColor: AppColors.white,
-                onPressed: () {},
+                onPressed: () async {
+                  EasyLoading.show();
+                  final response = await FirebaseAuthService.signInWithGoogle();
+                  EasyLoading.dismiss();
+
+                  if (response) {
+                    navigatorKey.currentState!.pushNamedAndRemoveUntil(
+                      AppRoutingNames.layout,
+                      (route) => false,
+                    );
+                  }
+                },
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   spacing: 8,
