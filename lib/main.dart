@@ -12,6 +12,8 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
 
+import 'core/services/shared_preferences_service.dart';
+
 /// observer design pattern
 ///
 
@@ -25,6 +27,7 @@ final navigatorKey = GlobalKey<NavigatorState>();
 void main() async {
   ///
   WidgetsFlutterBinding.ensureInitialized();
+  await SharedPreferencesService.init();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
   runApp(
@@ -57,9 +60,7 @@ class MyApp extends StatelessWidget {
         ...GlobalMaterialLocalizations.delegates,
       ],
       supportedLocales: AppLocalizations.supportedLocales,
-      builder: EasyLoading.init(
-        builder: BotToastInit(),
-      ),
+      builder: EasyLoading.init(builder: BotToastInit()),
     );
   }
 }

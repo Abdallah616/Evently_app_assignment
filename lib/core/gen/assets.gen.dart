@@ -21,6 +21,10 @@ class $AssetsIconsGen {
   SvgGenImage get arrowLeftIcn =>
       const SvgGenImage('assets/icons/arrow_left_icn.svg');
 
+  /// File path: assets/icons/error_icn.png
+  AssetGenImage get errorIcn =>
+      const AssetGenImage('assets/icons/error_icn.png');
+
   /// File path: assets/icons/google_icn.png
   AssetGenImage get googleIcn =>
       const AssetGenImage('assets/icons/google_icn.png');
@@ -59,15 +63,24 @@ class $AssetsIconsGen {
   /// File path: assets/icons/sms_icn.svg
   SvgGenImage get smsIcn => const SvgGenImage('assets/icons/sms_icn.svg');
 
+  /// File path: assets/icons/success_icn.png
+  AssetGenImage get successIcn =>
+      const AssetGenImage('assets/icons/success_icn.png');
+
   /// File path: assets/icons/sun_icn.svg
   SvgGenImage get sunIcn => const SvgGenImage('assets/icons/sun_icn.svg');
 
   /// File path: assets/icons/user_icn.svg
   SvgGenImage get userIcn => const SvgGenImage('assets/icons/user_icn.svg');
 
+  /// File path: assets/icons/warning_icn.png
+  AssetGenImage get warningIcn =>
+      const AssetGenImage('assets/icons/warning_icn.png');
+
   /// List of all assets
   List<dynamic> get values => [
     arrowLeftIcn,
+    errorIcn,
     googleIcn,
     heartIcn,
     homeIcn,
@@ -79,8 +92,10 @@ class $AssetsIconsGen {
     selectedHomeIcn,
     selectedProfileIcn,
     smsIcn,
+    successIcn,
     sunIcn,
     userIcn,
+    warningIcn,
   ];
 }
 
@@ -131,6 +146,30 @@ class $AssetsImagesGen {
   AssetGenImage get onBoardingImg =>
       const AssetGenImage('assets/images/on_boarding_img.png');
 
+  /// File path: assets/images/onboarding_dark_1.png
+  AssetGenImage get onboardingDark1 =>
+      const AssetGenImage('assets/images/onboarding_dark_1.png');
+
+  /// File path: assets/images/onboarding_dark_2.png
+  AssetGenImage get onboardingDark2 =>
+      const AssetGenImage('assets/images/onboarding_dark_2.png');
+
+  /// File path: assets/images/onboarding_dark_3.png
+  AssetGenImage get onboardingDark3 =>
+      const AssetGenImage('assets/images/onboarding_dark_3.png');
+
+  /// File path: assets/images/onboarding_light_1.png
+  AssetGenImage get onboardingLight1 =>
+      const AssetGenImage('assets/images/onboarding_light_1.png');
+
+  /// File path: assets/images/onboarding_light_2.png
+  AssetGenImage get onboardingLight2 =>
+      const AssetGenImage('assets/images/onboarding_light_2.png');
+
+  /// File path: assets/images/onboarding_light_3.png
+  AssetGenImage get onboardingLight3 =>
+      const AssetGenImage('assets/images/onboarding_light_3.png');
+
   /// File path: assets/images/sport_dark_img.png
   AssetGenImage get sportDarkImg =>
       const AssetGenImage('assets/images/sport_dark_img.png');
@@ -152,6 +191,12 @@ class $AssetsImagesGen {
     meetingDarkImg,
     meetingImg,
     onBoardingImg,
+    onboardingDark1,
+    onboardingDark2,
+    onboardingDark3,
+    onboardingLight1,
+    onboardingLight2,
+    onboardingLight3,
     sportDarkImg,
     sportImg,
   ];

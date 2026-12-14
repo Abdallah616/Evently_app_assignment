@@ -50,18 +50,18 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyAH5Zi_IEmc-b_OJ9wJgkWeOdvJ7XbYnR0',
-    appId: '1:831615477827:android:c418ee069d1bbebee64cf6',
-    messagingSenderId: '831615477827',
-    projectId: 'evently-app-c21-sun',
-    storageBucket: 'evently-app-c21-sun.firebasestorage.app',
+    apiKey: 'AIzaSyAlmdakIBv6L_wCvUqg110zAqhPN7ka5EA',
+    appId: '1:26570186375:android:8c3619561d049331e4e222',
+    messagingSenderId: '26570186375',
+    projectId: 'evently-app-9858d',
+    storageBucket: 'evently-app-9858d.firebasestorage.app',
   );
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyARBFIuTKoVryKgVSgeQ4VLWrklGdDO49A',
-    appId: '1:831615477827:ios:51df5f05a2726cade64cf6',
-    messagingSenderId: '831615477827',
-    projectId: 'evently-app-c21-sun',
-    storageBucket: 'evently-app-c21-sun.firebasestorage.app',
+    apiKey: 'AIzaSyAgA9anYQHlBtBPT85XALhHrfsYCuLrRtQ',
+    appId: '1:26570186375:ios:df32b6259992c276e4e222',
+    messagingSenderId: '26570186375',
+    projectId: 'evently-app-9858d',
+    storageBucket: 'evently-app-9858d.firebasestorage.app',
     iosBundleId: 'com.Route.c21.eventlyAppC21',
   );
 }
