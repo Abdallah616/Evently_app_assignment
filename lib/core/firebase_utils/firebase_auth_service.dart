@@ -112,4 +112,13 @@ abstract class FirebaseAuthService {
       return false;
     }
   }
+
+  static Future<void> signOut() async {
+    try {
+      await FirebaseAuth.instance.signOut();
+      await GoogleSignIn.instance.signOut();
+    } catch (e) {
+      SnackBarService.showErrorMessage('An error occurred while signing out.');
+    }
+  }
 }

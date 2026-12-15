@@ -1,20 +1,27 @@
+import 'package:evently_app_c21/core/services/shared_preferences_service.dart';
 import 'package:flutter/material.dart';
 
 class SettingsProvider extends ChangeNotifier {
-  String currentLanguage = "en";
-  ThemeMode currentTheme = ThemeMode.light;
+  static const String _themeKey = "theme";
+  static const String _langKey = "language";
+  String currentLanguage = SharedPreferencesService.language;
+  ThemeMode currentTheme = SharedPreferencesService.isDarkMode
+      ? ThemeMode.dark
+      : ThemeMode.light;
 
-  void setCurrentLanguage(String newLocal) {
+  Future<void> setCurrentLanguage(String newLocal) async {
     if (currentLanguage == newLocal) return;
 
     currentLanguage = newLocal;
+    await SharedPreferencesService.setLanguage(newLocal);
     notifyListeners();
   }
 
-  void setCurrentTheme(ThemeMode newTheme) {
+  Future<void> setCurrentTheme(ThemeMode newTheme) async {
     if (currentTheme == newTheme) return;
 
     currentTheme = newTheme;
+    await SharedPreferencesService.setDarkMode(newTheme == ThemeMode.dark);
     notifyListeners();
   }
 

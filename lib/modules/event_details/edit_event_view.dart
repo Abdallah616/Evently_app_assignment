@@ -1,6 +1,7 @@
 import 'package:evently_app_c21/core/config/theme/app_colors.dart';
 import 'package:evently_app_c21/core/extension/padding_ext.dart';
 import 'package:evently_app_c21/core/firebase_utils/firestore_services.dart';
+import 'package:evently_app_c21/core/gen/assets.gen.dart';
 import 'package:evently_app_c21/core/services/snackbar_service.dart';
 import 'package:evently_app_c21/core/widgets/app_arrow_back_widget.dart';
 import 'package:evently_app_c21/core/widgets/app_button_widget.dart';
@@ -9,11 +10,13 @@ import 'package:evently_app_c21/data_source/category_data.dart';
 import 'package:evently_app_c21/main.dart';
 import 'package:evently_app_c21/models/event_data_model.dart';
 import 'package:evently_app_c21/modules/add_event/widgets/tab_item.dart';
+import 'package:evently_app_c21/provider/settings_provider.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:intl/intl.dart';
+import 'package:provider/provider.dart';
 
 class EditEventView extends StatefulWidget {
   final EventDataModel eventDataModel;
@@ -60,12 +63,21 @@ class _EditEventViewState extends State<EditEventView> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final provider = Provider.of<SettingsProvider>(context);
+    final isDark = provider.isDark();
 
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
-        leading: const AppArrowBackWidget(),
-        title: const Text("Edit event"),
+        leading: AppArrowBackWidget(),
+        title: Text(
+          "Edit event",
+          style: theme.textTheme.titleMedium?.copyWith(
+            color: isDark
+                ? AppColors.mainTextColorDark
+                : AppColors.mainTextColor,
+          ),
+        ),
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -74,23 +86,25 @@ class _EditEventViewState extends State<EditEventView> {
             child: Column(
               spacing: 16,
               children: [
-                /// Category Card
                 Container(
                   height: 195,
                   width: double.infinity,
                   decoration: BoxDecoration(
-                    color: AppColors.white,
-                    border: Border.all(color: AppColors.stroke),
+                    color: isDark ? AppColors.backGroundDark : AppColors.white,
+                    border: Border.all(
+                      color: isDark ? AppColors.strokeDark : AppColors.stroke,
+                    ),
                     borderRadius: BorderRadius.circular(16),
                     image: DecorationImage(
                       image: AssetImage(
-                        CategoryData.categories[selectedIndex].image,
+                        isDark
+                            ? CategoryData.categories[selectedIndex].imageDark
+                            : CategoryData.categories[selectedIndex].image,
                       ),
                     ),
                   ),
                 ).setHorizontalPadding(context, 20, enableMediaQuery: false),
 
-                /// Tab Bar
                 DefaultTabController(
                   length: CategoryData.categories.length,
                   initialIndex: selectedIndex,
@@ -118,7 +132,6 @@ class _EditEventViewState extends State<EditEventView> {
                   ),
                 ),
 
-                /// Title Field
                 Column(
                   spacing: 8,
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -126,7 +139,9 @@ class _EditEventViewState extends State<EditEventView> {
                     Text(
                       "Title",
                       style: theme.textTheme.titleMedium?.copyWith(
-                        color: AppColors.mainTextColor,
+                        color: isDark
+                            ? AppColors.mainTextColorDark
+                            : AppColors.mainTextColor,
                       ),
                     ),
                     AppTextFormField(
@@ -142,7 +157,6 @@ class _EditEventViewState extends State<EditEventView> {
                   ],
                 ).setHorizontalPadding(context, 20, enableMediaQuery: false),
 
-                /// Description Field
                 Column(
                   spacing: 8,
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -150,7 +164,9 @@ class _EditEventViewState extends State<EditEventView> {
                     Text(
                       "Description",
                       style: theme.textTheme.titleMedium?.copyWith(
-                        color: AppColors.mainTextColor,
+                        color: isDark
+                            ? AppColors.mainTextColorDark
+                            : AppColors.mainTextColor,
                       ),
                     ),
                     AppTextFormField(
@@ -167,20 +183,18 @@ class _EditEventViewState extends State<EditEventView> {
                   ],
                 ).setHorizontalPadding(context, 20, enableMediaQuery: false),
 
-                /// Event Date
                 Row(
                   spacing: 8,
                   children: [
-                    Icon(
-                      Icons.edit_calendar_outlined,
-                      size: 24,
-                      color: theme.primaryColor,
-                    ),
+                    isDark
+                        ? Assets.icons.calendarDark.svg(height: 24, width: 24)
+                        : Assets.icons.calendarLight.svg(height: 24, width: 24),
                     Text(
                       "Event Date",
-                      style: theme.textTheme.bodyLarge?.copyWith(
-                        color: AppColors.mainTextColor,
-                        fontWeight: FontWeight.w500,
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        color: isDark
+                            ? AppColors.mainTextColorDark
+                            : AppColors.mainTextColor,
                       ),
                     ),
                     const Spacer(),
@@ -218,20 +232,18 @@ class _EditEventViewState extends State<EditEventView> {
                   ],
                 ).setHorizontalPadding(context, 20, enableMediaQuery: false),
 
-                /// Event Time
                 Row(
                   spacing: 8,
                   children: [
-                    Icon(
-                      Icons.watch_later_outlined,
-                      size: 24,
-                      color: theme.primaryColor,
-                    ),
+                    isDark
+                        ? Assets.icons.clockDark.svg(height: 24, width: 24)
+                        : Assets.icons.clockLight.svg(height: 24, width: 24),
                     Text(
                       "Event Time",
-                      style: theme.textTheme.bodyLarge?.copyWith(
-                        color: AppColors.mainTextColor,
-                        fontWeight: FontWeight.w500,
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        color: isDark
+                            ? AppColors.mainTextColorDark
+                            : AppColors.mainTextColor,
                       ),
                     ),
                     const Spacer(),
@@ -270,7 +282,6 @@ class _EditEventViewState extends State<EditEventView> {
                   ],
                 ).setHorizontalPadding(context, 20, enableMediaQuery: false),
 
-                /// Update Button
                 AppButtonWidget(
                   onPressed: () {
                     if (_formKey.currentState!.validate()) {

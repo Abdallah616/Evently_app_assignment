@@ -46,7 +46,7 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
         fillColor: isDark ? AppColors.backGroundDark : AppColors.white,
         filled: true,
         hintStyle: theme.textTheme.bodyMedium?.copyWith(
-          color: AppColors.secTextColor,
+          color: isDark ? AppColors.secTextColorDark : AppColors.secTextColor,
         ),
         prefixIcon: widget.prefixIcon,
         suffixIcon: widget.isPassword
@@ -65,15 +65,21 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
               )
             : SizedBox(),
         border: OutlineInputBorder(
-          borderSide: BorderSide(color: AppColors.stroke),
+          borderSide: BorderSide(
+            color: isDark ? AppColors.strokeDark : AppColors.stroke,
+          ),
           borderRadius: BorderRadius.circular(16),
         ),
         enabledBorder: OutlineInputBorder(
-          borderSide: BorderSide(color: AppColors.stroke),
+          borderSide: BorderSide(
+            color: isDark ? AppColors.strokeDark : AppColors.stroke,
+          ),
           borderRadius: BorderRadius.circular(16),
         ),
         focusedBorder: OutlineInputBorder(
-          borderSide: BorderSide(color: AppColors.stroke),
+          borderSide: BorderSide(
+            color: isDark ? AppColors.strokeDark : AppColors.stroke,
+          ),
           borderRadius: BorderRadius.circular(16),
         ),
       ),

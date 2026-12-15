@@ -5,9 +5,9 @@ import 'package:flutter_bounceable/flutter_bounceable.dart';
 class AppButtonWidget extends StatelessWidget {
   final Widget child;
   final void Function()? onPressed;
-  Color? backgroundColor;
+  final Color? backgroundColor;
 
-  AppButtonWidget({
+  const AppButtonWidget({
     super.key,
     this.onPressed,
     this.backgroundColor,
