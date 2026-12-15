@@ -7,9 +7,11 @@ import 'package:evently_app_c21/core/widgets/app_button_widget.dart';
 import 'package:evently_app_c21/core/widgets/app_text_form_field.dart';
 import 'package:evently_app_c21/main.dart';
 import 'package:evently_app_c21/models/auth_data_request.dart';
+import 'package:evently_app_c21/provider/settings_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:provider/provider.dart';
 
 class SignUpView extends StatefulWidget {
   const SignUpView({super.key});
@@ -28,6 +30,8 @@ class _SignUpViewState extends State<SignUpView> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final provider = Provider.of<SettingsProvider>(context);
+    final isDark = provider.isDark();
     return Scaffold(
       appBar: AppBar(
         title: Assets.images.eventlyLogo.image(width: 145),
@@ -198,7 +202,9 @@ class _SignUpViewState extends State<SignUpView> {
                 ],
               ),
               AppButtonWidget(
-                backgroundColor: AppColors.white,
+                backgroundColor: isDark
+                    ? AppColors.backGroundDark
+                    : AppColors.white,
                 onPressed: () async {
                   EasyLoading.show();
                   final response = await FirebaseAuthService.signInWithGoogle();
@@ -219,7 +225,9 @@ class _SignUpViewState extends State<SignUpView> {
                     Text(
                       "Sign up with Google",
                       style: theme.textTheme.titleMedium?.copyWith(
-                        color: AppColors.primary,
+                        color: isDark
+                            ? AppColors.primaryDark
+                            : AppColors.primary,
                       ),
                     ),
                   ],

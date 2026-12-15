@@ -36,7 +36,7 @@ class EventCardItem extends StatelessWidget {
         decoration: BoxDecoration(
           color: isDark ? AppColors.backGroundDark : AppColors.white,
           borderRadius: .circular(16),
-          border: .all(color: AppColors.stroke),
+          border: .all(color: isDark ? AppColors.strokeDark : AppColors.stroke),
           image: DecorationImage(
             image: AssetImage(
               isDark
@@ -56,7 +56,9 @@ class EventCardItem extends StatelessWidget {
               decoration: BoxDecoration(
                 color: isDark ? AppColors.backGroundDark : AppColors.backGround,
                 borderRadius: .circular(8),
-                border: .all(color: AppColors.stroke),
+                border: .all(
+                  color: isDark ? AppColors.strokeDark : AppColors.stroke,
+                ),
               ),
               child: Text(
                 DateFormat("dd MMM").format(eventDataModel.selectedDate),
@@ -70,7 +72,9 @@ class EventCardItem extends StatelessWidget {
               decoration: BoxDecoration(
                 color: isDark ? AppColors.backGroundDark : AppColors.backGround,
                 borderRadius: .circular(8),
-                border: .all(color: AppColors.stroke),
+                border: .all(
+                  color: isDark ? AppColors.strokeDark : AppColors.stroke,
+                ),
               ),
               child: Row(
                 spacing: 8,

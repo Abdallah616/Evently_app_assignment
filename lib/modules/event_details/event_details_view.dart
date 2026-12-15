@@ -2,15 +2,19 @@ import 'package:evently_app_c21/core/config/routing/app_routing_name.dart';
 import 'package:evently_app_c21/core/config/theme/app_colors.dart';
 import 'package:evently_app_c21/core/extension/padding_ext.dart';
 import 'package:evently_app_c21/core/firebase_utils/firestore_services.dart';
+import 'package:evently_app_c21/core/gen/assets.gen.dart';
 import 'package:evently_app_c21/core/services/snackbar_service.dart';
 import 'package:evently_app_c21/core/widgets/app_arrow_back_widget.dart';
+import 'package:evently_app_c21/core/widgets/app_button_widget.dart';
 import 'package:evently_app_c21/data_source/category_data.dart';
 import 'package:evently_app_c21/main.dart';
 import 'package:evently_app_c21/models/event_data_model.dart';
+import 'package:evently_app_c21/provider/settings_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:intl/intl.dart';
+import 'package:provider/provider.dart';
 
 class EventDetailsView extends StatefulWidget {
   final EventDataModel eventDataModel;
@@ -44,20 +48,42 @@ class _EventDetailsViewState extends State<EventDetailsView> {
     }
   }
 
-  Future<void> _onDeleteTap() async {
+  Future<void> _onDeleteTap(bool isDark, ThemeData theme) async {
     final confirm = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text("Delete Event"),
-        content: const Text("Are you sure you want to delete this event?"),
+        backgroundColor: isDark ? AppColors.backGroundDark : AppColors.white,
+        title: Text(
+          "Delete Event",
+          style: theme.textTheme.titleMedium?.copyWith(
+            color: isDark
+                ? AppColors.mainTextColorDark
+                : AppColors.mainTextColor,
+          ),
+        ),
+        content: Text(
+          "Are you sure you want to delete this event?",
+          style: theme.textTheme.bodyMedium?.copyWith(
+            color: isDark
+                ? AppColors.mainTextColorDark
+                : AppColors.mainTextColor,
+          ),
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text("Cancel"),
+            child: Text(
+              "Cancel",
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: isDark
+                    ? AppColors.mainTextColorDark
+                    : AppColors.mainTextColor,
+              ),
+            ),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text("Delete", style: TextStyle(color: Colors.red)),
+            child: Text("Delete", style: TextStyle(color: Colors.red)),
           ),
         ],
       ),
@@ -82,6 +108,8 @@ class _EventDetailsViewState extends State<EventDetailsView> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final provider = Provider.of<SettingsProvider>(context);
+    final isDark = provider.isDark();
     final category = CategoryData.categories.firstWhere(
       (item) => item.id == _event.categoryID,
       orElse: () => CategoryData.categories.first,
@@ -90,42 +118,51 @@ class _EventDetailsViewState extends State<EventDetailsView> {
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
-        leading: const AppArrowBackWidget(),
-        title: const Text("Event details"),
+        leading: AppArrowBackWidget(),
+        title: Text(
+          "Event details",
+          style: theme.textTheme.titleMedium?.copyWith(
+            color: isDark
+                ? AppColors.mainTextColorDark
+                : AppColors.mainTextColor,
+          ),
+        ),
         actions: [
           Bounceable(
             onTap: _onEditTap,
             child: Container(
               width: 34,
               height: 34,
+              padding: .all(4),
               decoration: BoxDecoration(
-                color: AppColors.white,
+                color: isDark ? AppColors.backGroundDark : AppColors.white,
                 borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: AppColors.stroke),
+                border: Border.all(
+                  color: isDark ? AppColors.strokeDark : AppColors.stroke,
+                ),
               ),
-              child: Icon(
-                Icons.edit_outlined,
-                size: 18,
-                color: theme.primaryColor,
-              ),
+              child: isDark
+                  ? Assets.icons.editDark.svg(height: 24, width: 24)
+                  : Assets.icons.editLight.svg(height: 24, width: 24),
             ),
           ),
           const SizedBox(width: 8),
           Bounceable(
-            onTap: _onDeleteTap,
+            onTap: () => _onDeleteTap(isDark, theme),
             child: Container(
               width: 34,
               height: 34,
+              padding: .all(4),
               decoration: BoxDecoration(
-                color: AppColors.white,
+                color: isDark ? AppColors.backGroundDark : AppColors.white,
                 borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: AppColors.stroke),
+                border: Border.all(
+                  color: isDark ? AppColors.strokeDark : AppColors.stroke,
+                ),
               ),
-              child: const Icon(
-                Icons.delete_outline,
-                size: 18,
-                color: Colors.red,
-              ),
+              child: isDark
+                  ? Assets.icons.deleteDark.svg(height: 24, width: 24)
+                  : Assets.icons.deleteLight.svg(height: 24, width: 24),
             ),
           ),
           const SizedBox(width: 20),
@@ -139,34 +176,40 @@ class _EventDetailsViewState extends State<EventDetailsView> {
             children: [
               const SizedBox(height: 4),
 
-              /// Category Card
               Container(
                 height: 195,
                 width: double.infinity,
                 decoration: BoxDecoration(
-                  color: AppColors.white,
-                  border: Border.all(color: AppColors.stroke),
+                  color: isDark ? AppColors.backGroundDark : AppColors.white,
+                  border: Border.all(
+                    color: isDark ? AppColors.strokeDark : AppColors.stroke,
+                  ),
                   borderRadius: BorderRadius.circular(16),
-                  image: DecorationImage(image: AssetImage(category.image)),
+                  image: DecorationImage(
+                    image: AssetImage(
+                      isDark ? category.imageDark : category.image,
+                    ),
+                  ),
                 ),
               ),
 
-              /// Event Title
               Text(
                 _event.title,
-                style: theme.textTheme.titleLarge?.copyWith(
-                  color: AppColors.mainTextColor,
-                  fontWeight: FontWeight.w600,
+                style: theme.textTheme.titleMedium?.copyWith(
+                  color: isDark
+                      ? AppColors.mainTextColorDark
+                      : AppColors.mainTextColor,
                 ),
               ),
 
-              /// Date & Time Card
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: AppColors.white,
+                  color: isDark ? AppColors.backGroundDark : AppColors.white,
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: AppColors.stroke),
+                  border: Border.all(
+                    color: isDark ? AppColors.strokeDark : AppColors.stroke,
+                  ),
                 ),
                 child: Row(
                   spacing: 12,
@@ -174,16 +217,24 @@ class _EventDetailsViewState extends State<EventDetailsView> {
                     Container(
                       width: 44,
                       height: 44,
+                      padding: .all(10),
                       decoration: BoxDecoration(
-                        color: theme.primaryColor.withValues(alpha: 0.08),
+                        color: isDark
+                            ? AppColors.backGroundDark
+                            : AppColors.white,
                         borderRadius: BorderRadius.circular(10),
-                        border: Border.all(color: AppColors.stroke),
+                        border: Border.all(
+                          color: isDark
+                              ? AppColors.strokeDark
+                              : AppColors.stroke,
+                        ),
                       ),
-                      child: Icon(
-                        Icons.edit_calendar_outlined,
-                        color: theme.primaryColor,
-                        size: 22,
-                      ),
+                      child: isDark
+                          ? Assets.icons.calendarDark.svg(height: 24, width: 24)
+                          : Assets.icons.calendarLight.svg(
+                              height: 24,
+                              width: 24,
+                            ),
                     ),
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -192,14 +243,17 @@ class _EventDetailsViewState extends State<EventDetailsView> {
                         Text(
                           DateFormat("dd MMMM").format(_event.selectedDate),
                           style: theme.textTheme.titleMedium?.copyWith(
-                            color: AppColors.mainTextColor,
-                            fontWeight: FontWeight.w500,
+                            color: isDark
+                                ? AppColors.mainTextColorDark
+                                : AppColors.mainTextColor,
                           ),
                         ),
                         Text(
                           DateFormat("hh:mm a").format(_event.selectedDate),
                           style: theme.textTheme.bodyMedium?.copyWith(
-                            color: AppColors.secTextColor,
+                            color: isDark
+                                ? AppColors.secTextColorDark
+                                : AppColors.secTextColor,
                           ),
                         ),
                       ],
@@ -208,25 +262,30 @@ class _EventDetailsViewState extends State<EventDetailsView> {
                 ),
               ),
 
-              /// Description Section
               Text(
                 "Description",
                 style: theme.textTheme.titleMedium?.copyWith(
-                  color: AppColors.mainTextColor,
+                  color: isDark
+                      ? AppColors.mainTextColorDark
+                      : AppColors.mainTextColor,
                 ),
               ),
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: AppColors.white,
+                  color: isDark ? AppColors.backGroundDark : AppColors.white,
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: AppColors.stroke),
+                  border: Border.all(
+                    color: isDark ? AppColors.strokeDark : AppColors.stroke,
+                  ),
                 ),
                 child: Text(
                   _event.description,
                   style: theme.textTheme.bodyMedium?.copyWith(
-                    color: AppColors.mainTextColor,
+                    color: isDark
+                        ? AppColors.mainTextColorDark
+                        : AppColors.mainTextColor,
                     height: 1.5,
                   ),
                 ),

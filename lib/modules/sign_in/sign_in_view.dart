@@ -168,7 +168,7 @@ class _SignInViewState extends State<SignInView> {
               AppButtonWidget(
                 backgroundColor: isDark
                     ? AppColors.backGroundDark
-                    : AppColors.primary,
+                    : AppColors.white,
                 onPressed: () async {
                   EasyLoading.show();
                   final response = await FirebaseAuthService.signInWithGoogle();
@@ -189,7 +189,9 @@ class _SignInViewState extends State<SignInView> {
                     Text(
                       "Login with Google",
                       style: theme.textTheme.titleMedium?.copyWith(
-                        color: AppColors.primary,
+                        color: isDark
+                            ? AppColors.primaryDark
+                            : AppColors.primary,
                       ),
                     ),
                   ],

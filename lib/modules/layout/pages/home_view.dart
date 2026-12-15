@@ -2,12 +2,15 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:evently_app_c21/core/config/theme/app_colors.dart';
 import 'package:evently_app_c21/core/extension/padding_ext.dart';
 import 'package:evently_app_c21/core/firebase_utils/firestore_services.dart';
+import 'package:evently_app_c21/core/gen/assets.gen.dart';
 import 'package:evently_app_c21/data_source/category_data.dart';
 import 'package:evently_app_c21/models/event_data_model.dart';
 import 'package:evently_app_c21/modules/add_event/widgets/tab_item.dart';
 import 'package:evently_app_c21/modules/layout/widgets/event_card_item.dart';
+import 'package:evently_app_c21/provider/settings_provider.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class HomeView extends StatefulWidget {
   const HomeView({super.key});
@@ -22,6 +25,9 @@ class _HomeViewState extends State<HomeView> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final provider = Provider.of<SettingsProvider>(context);
+    final isDark = provider.isDark();
+    final currentLanguage = provider.currentLanguage;
     final user = FirebaseAuth.instance.currentUser;
     final userName =
         (user?.displayName != null && user!.displayName!.trim().isNotEmpty)
@@ -38,13 +44,18 @@ class _HomeViewState extends State<HomeView> {
               SizedBox(height: 16),
               Row(
                 children: [
-                  Text("Welcome Back ✨", style: theme.textTheme.bodyMedium),
-                  Spacer(),
-                  Icon(
-                    Icons.wb_sunny_outlined,
-                    size: 24,
-                    color: theme.primaryColor,
+                  Text(
+                    "Welcome Back ✨",
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: isDark
+                          ? AppColors.secTextColorDark
+                          : AppColors.secTextColor,
+                    ),
                   ),
+                  Spacer(),
+                  isDark
+                      ? Assets.icons.moon.svg(height: 24, width: 24)
+                      : Assets.icons.sun.svg(height: 24, width: 24),
                   SizedBox(width: 8),
                   Container(
                     padding: .symmetric(horizontal: 6, vertical: 4),
@@ -53,7 +64,7 @@ class _HomeViewState extends State<HomeView> {
                       borderRadius: .circular(8),
                     ),
                     child: Text(
-                      "EN",
+                      currentLanguage == 'en' ? 'EN' : 'AR',
                       style: theme.textTheme.bodyMedium!.copyWith(
                         color: theme.colorScheme.onPrimary,
                         fontWeight: FontWeight.w600,
@@ -65,7 +76,9 @@ class _HomeViewState extends State<HomeView> {
               Text(
                 userName,
                 style: theme.textTheme.titleLarge?.copyWith(
-                  color: AppColors.mainTextColor,
+                  color: isDark
+                      ? AppColors.mainTextColorDark
+                      : AppColors.mainTextColor,
                 ),
               ).setHorizontalPadding(context, 16, enableMediaQuery: false),
             ],

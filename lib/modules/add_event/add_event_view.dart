@@ -1,6 +1,7 @@
 import 'package:evently_app_c21/core/config/theme/app_colors.dart';
 import 'package:evently_app_c21/core/extension/padding_ext.dart';
 import 'package:evently_app_c21/core/firebase_utils/firestore_services.dart';
+import 'package:evently_app_c21/core/gen/assets.gen.dart';
 import 'package:evently_app_c21/core/services/snackbar_service.dart';
 import 'package:evently_app_c21/core/widgets/app_arrow_back_widget.dart';
 import 'package:evently_app_c21/core/widgets/app_button_widget.dart';
@@ -9,10 +10,12 @@ import 'package:evently_app_c21/data_source/category_data.dart';
 import 'package:evently_app_c21/main.dart';
 import 'package:evently_app_c21/models/event_data_model.dart';
 import 'package:evently_app_c21/modules/add_event/widgets/tab_item.dart';
+import 'package:evently_app_c21/provider/settings_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:intl/intl.dart';
+import 'package:provider/provider.dart';
 
 class AddEventView extends StatefulWidget {
   const AddEventView({super.key});
@@ -34,12 +37,21 @@ class _AddEventViewState extends State<AddEventView> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final settingsProvider = Provider.of<SettingsProvider>(context);
+    final isDark = settingsProvider.isDark();
 
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
         leading: AppArrowBackWidget(),
-        title: Text("Add Event"),
+        title: Text(
+          "Add Event",
+          style: theme.textTheme.titleMedium?.copyWith(
+            color: isDark
+                ? AppColors.mainTextColorDark
+                : AppColors.mainTextColor,
+          ),
+        ),
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -48,23 +60,25 @@ class _AddEventViewState extends State<AddEventView> {
             child: Column(
               spacing: 16,
               children: [
-                /// Category Card
                 Container(
                   height: 195,
                   width: double.infinity,
                   decoration: BoxDecoration(
-                    color: Colors.white,
-                    border: Border.all(color: AppColors.stroke),
+                    color: isDark ? AppColors.backGroundDark : AppColors.white,
+                    border: Border.all(
+                      color: isDark ? AppColors.strokeDark : AppColors.stroke,
+                    ),
                     borderRadius: BorderRadius.circular(16),
                     image: DecorationImage(
                       image: AssetImage(
-                        CategoryData.categories[selectedIndex].image,
+                        isDark
+                            ? CategoryData.categories[selectedIndex].imageDark
+                            : CategoryData.categories[selectedIndex].image,
                       ),
                     ),
                   ),
                 ).setHorizontalPadding(context, 20, enableMediaQuery: false),
 
-                /// Tab Bar
                 DefaultTabController(
                   length: CategoryData.categories.length,
                   child: TabBar(
@@ -91,7 +105,6 @@ class _AddEventViewState extends State<AddEventView> {
                   ),
                 ),
 
-                /// Event Form
                 Column(
                   spacing: 8,
                   crossAxisAlignment: .start,
@@ -99,7 +112,9 @@ class _AddEventViewState extends State<AddEventView> {
                     Text(
                       "Title",
                       style: theme.textTheme.titleMedium?.copyWith(
-                        color: AppColors.mainTextColor,
+                        color: isDark
+                            ? AppColors.mainTextColorDark
+                            : AppColors.mainTextColor,
                       ),
                     ),
                     AppTextFormField(
@@ -121,7 +136,9 @@ class _AddEventViewState extends State<AddEventView> {
                     Text(
                       "Description ",
                       style: theme.textTheme.titleMedium?.copyWith(
-                        color: AppColors.mainTextColor,
+                        color: isDark
+                            ? AppColors.mainTextColorDark
+                            : AppColors.mainTextColor,
                       ),
                     ),
                     AppTextFormField(
@@ -138,20 +155,18 @@ class _AddEventViewState extends State<AddEventView> {
                   ],
                 ).setHorizontalPadding(context, 20, enableMediaQuery: false),
 
-                /// Event Date
                 Row(
                   spacing: 8,
                   children: [
-                    Icon(
-                      Icons.edit_calendar_outlined,
-                      size: 24,
-                      color: theme.primaryColor,
-                    ),
+                    isDark
+                        ? Assets.icons.calendarDark.svg(height: 24, width: 24)
+                        : Assets.icons.calendarLight.svg(height: 24, width: 24),
                     Text(
                       "Event Date",
-                      style: theme.textTheme.bodyLarge?.copyWith(
-                        color: AppColors.mainTextColor,
-                        fontWeight: FontWeight.w500,
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        color: isDark
+                            ? AppColors.mainTextColorDark
+                            : AppColors.mainTextColor,
                       ),
                     ),
                     Spacer(),
@@ -184,16 +199,15 @@ class _AddEventViewState extends State<AddEventView> {
                 Row(
                   spacing: 8,
                   children: [
-                    Icon(
-                      Icons.watch_later_outlined,
-                      size: 24,
-                      color: theme.primaryColor,
-                    ),
+                    isDark
+                        ? Assets.icons.clockDark.svg(height: 24, width: 24)
+                        : Assets.icons.clockLight.svg(height: 24, width: 24),
                     Text(
                       "Event Time",
-                      style: theme.textTheme.bodyLarge?.copyWith(
-                        color: AppColors.mainTextColor,
-                        fontWeight: FontWeight.w500,
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        color: isDark
+                            ? AppColors.mainTextColorDark
+                            : AppColors.mainTextColor,
                       ),
                     ),
                     Spacer(),

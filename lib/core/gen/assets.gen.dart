@@ -21,6 +21,35 @@ class $AssetsIconsGen {
   SvgGenImage get arrowLeftIcn =>
       const SvgGenImage('assets/icons/arrow_left_icn.svg');
 
+  /// File path: assets/icons/calendar_dark.svg
+  SvgGenImage get calendarDark =>
+      const SvgGenImage('assets/icons/calendar_dark.svg');
+
+  /// File path: assets/icons/calendar_light.svg
+  SvgGenImage get calendarLight =>
+      const SvgGenImage('assets/icons/calendar_light.svg');
+
+  /// File path: assets/icons/clock_dark.svg
+  SvgGenImage get clockDark => const SvgGenImage('assets/icons/clock_dark.svg');
+
+  /// File path: assets/icons/clock_light.svg
+  SvgGenImage get clockLight =>
+      const SvgGenImage('assets/icons/clock_light.svg');
+
+  /// File path: assets/icons/delete_dark.svg
+  SvgGenImage get deleteDark =>
+      const SvgGenImage('assets/icons/delete_dark.svg');
+
+  /// File path: assets/icons/delete_light.svg
+  SvgGenImage get deleteLight =>
+      const SvgGenImage('assets/icons/delete_light.svg');
+
+  /// File path: assets/icons/edit_dark.svg
+  SvgGenImage get editDark => const SvgGenImage('assets/icons/edit_dark.svg');
+
+  /// File path: assets/icons/edit_light.svg
+  SvgGenImage get editLight => const SvgGenImage('assets/icons/edit_light.svg');
+
   /// File path: assets/icons/error_icn.png
   AssetGenImage get errorIcn =>
       const AssetGenImage('assets/icons/error_icn.png');
@@ -37,6 +66,9 @@ class $AssetsIconsGen {
 
   /// File path: assets/icons/lock_icn.svg
   SvgGenImage get lockIcn => const SvgGenImage('assets/icons/lock_icn.svg');
+
+  /// File path: assets/icons/moon.svg
+  SvgGenImage get moon => const SvgGenImage('assets/icons/moon.svg');
 
   /// File path: assets/icons/moon_icn.svg
   SvgGenImage get moonIcn => const SvgGenImage('assets/icons/moon_icn.svg');
@@ -67,6 +99,9 @@ class $AssetsIconsGen {
   AssetGenImage get successIcn =>
       const AssetGenImage('assets/icons/success_icn.png');
 
+  /// File path: assets/icons/sun.svg
+  SvgGenImage get sun => const SvgGenImage('assets/icons/sun.svg');
+
   /// File path: assets/icons/sun_icn.svg
   SvgGenImage get sunIcn => const SvgGenImage('assets/icons/sun_icn.svg');
 
@@ -80,11 +115,20 @@ class $AssetsIconsGen {
   /// List of all assets
   List<dynamic> get values => [
     arrowLeftIcn,
+    calendarDark,
+    calendarLight,
+    clockDark,
+    clockLight,
+    deleteDark,
+    deleteLight,
+    editDark,
+    editLight,
     errorIcn,
     googleIcn,
     heartIcn,
     homeIcn,
     lockIcn,
+    moon,
     moonIcn,
     profileIcn,
     searchIcn,
@@ -93,6 +137,7 @@ class $AssetsIconsGen {
     selectedProfileIcn,
     smsIcn,
     successIcn,
+    sun,
     sunIcn,
     userIcn,
     warningIcn,
