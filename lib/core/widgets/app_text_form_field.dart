@@ -1,6 +1,8 @@
 import 'package:evently_app_c21/core/config/theme/app_colors.dart';
+import 'package:evently_app_c21/provider/settings_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
+import 'package:provider/provider.dart';
 
 class AppTextFormField extends StatefulWidget {
   final String? hintText;
@@ -9,7 +11,6 @@ class AppTextFormField extends StatefulWidget {
   final int? maxLines;
   final TextEditingController? controller;
   final String? Function(String?)? validator;
-
 
   const AppTextFormField({
     super.key,
@@ -31,6 +32,8 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final provider = Provider.of<SettingsProvider>(context);
+    final isDark = provider.isDark();
 
     return TextFormField(
       controller: widget.controller,
@@ -40,7 +43,7 @@ class _AppTextFormFieldState extends State<AppTextFormField> {
       autovalidateMode: AutovalidateMode.onUserInteraction,
       decoration: InputDecoration(
         hintText: widget.hintText,
-        fillColor: AppColors.white,
+        fillColor: isDark ? AppColors.backGroundDark : AppColors.white,
         filled: true,
         hintStyle: theme.textTheme.bodyMedium?.copyWith(
           color: AppColors.secTextColor,

@@ -170,9 +170,8 @@ class _AddEventViewState extends State<AddEventView> {
                       child: Text(
                         selectedDateTime == null
                             ? "Choose date"
-                            : DateFormat(
-                                "dd MMM yyyy",
-                              ).format(selectedDateTime!),
+                            : DateFormat("dd MMM yyyy")
+                                  .format(selectedDateTime!),
                         style: theme.textTheme.bodyMedium?.copyWith(
                           color: theme.primaryColor,
                           decoration: .underline,
@@ -236,13 +235,23 @@ class _AddEventViewState extends State<AddEventView> {
                   onPressed: () {
                     if (_formKey.currentState!.validate()) {
                       if (selectedDateTime == null || selectedTime == null) {
+                        SnackBarService.showWarningMessage(
+                          "Please select event date and time",
+                        );
                         return;
                       }
+                      final combinedDateTime = DateTime(
+                        selectedDateTime!.year,
+                        selectedDateTime!.month,
+                        selectedDateTime!.day,
+                        selectedTime!.hour,
+                        selectedTime!.minute,
+                      );
                       var data = EventDataModel(
                         categoryID: CategoryData.categories[selectedIndex].id,
                         title: _titleController.text,
                         description: _descriptionController.text,
-                        selectedDate: selectedDateTime!,
+                        selectedDate: combinedDateTime,
                         // selectedTime: selectedTime!,
                       );
 
