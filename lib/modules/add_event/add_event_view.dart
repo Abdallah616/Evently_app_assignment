@@ -1,3 +1,4 @@
+import 'package:evently_app_c21/core/config/constants/app_strings.dart';
 import 'package:evently_app_c21/core/config/theme/app_colors.dart';
 import 'package:evently_app_c21/core/extension/padding_ext.dart';
 import 'package:evently_app_c21/core/firebase_utils/firestore_services.dart';
@@ -45,7 +46,7 @@ class _AddEventViewState extends State<AddEventView> {
         centerTitle: true,
         leading: AppArrowBackWidget(),
         title: Text(
-          "Add Event",
+          AppStrings.addEvent,
           style: theme.textTheme.titleMedium?.copyWith(
             color: isDark
                 ? AppColors.mainTextColorDark
@@ -110,7 +111,7 @@ class _AddEventViewState extends State<AddEventView> {
                   crossAxisAlignment: .start,
                   children: [
                     Text(
-                      "Title",
+                      AppStrings.title,
                       style: theme.textTheme.titleMedium?.copyWith(
                         color: isDark
                             ? AppColors.mainTextColorDark
@@ -119,10 +120,10 @@ class _AddEventViewState extends State<AddEventView> {
                     ),
                     AppTextFormField(
                       controller: _titleController,
-                      hintText: "Event Title",
+                      hintText: AppStrings.eventTitleHint,
                       validator: (value) {
                         if (value == null || value.isEmpty) {
-                          return "Title is required";
+                          return AppStrings.titleRequired;
                         }
                         return null;
                       },
@@ -134,7 +135,7 @@ class _AddEventViewState extends State<AddEventView> {
                   crossAxisAlignment: .start,
                   children: [
                     Text(
-                      "Description ",
+                      AppStrings.description,
                       style: theme.textTheme.titleMedium?.copyWith(
                         color: isDark
                             ? AppColors.mainTextColorDark
@@ -144,10 +145,10 @@ class _AddEventViewState extends State<AddEventView> {
                     AppTextFormField(
                       controller: _descriptionController,
                       maxLines: 5,
-                      hintText: "Event Description....",
+                      hintText: AppStrings.eventDescriptionHint,
                       validator: (value) {
                         if (value == null || value.isEmpty) {
-                          return "Description is required";
+                          return AppStrings.descriptionRequired;
                         }
                         return null;
                       },
@@ -162,7 +163,7 @@ class _AddEventViewState extends State<AddEventView> {
                         ? Assets.icons.calendarDark.svg(height: 24, width: 24)
                         : Assets.icons.calendarLight.svg(height: 24, width: 24),
                     Text(
-                      "Event Date",
+                      AppStrings.eventDate,
                       style: theme.textTheme.titleMedium?.copyWith(
                         color: isDark
                             ? AppColors.mainTextColorDark
@@ -184,7 +185,7 @@ class _AddEventViewState extends State<AddEventView> {
                       },
                       child: Text(
                         selectedDateTime == null
-                            ? "Choose date"
+                            ? AppStrings.chooseDate
                             : DateFormat("dd MMM yyyy")
                                   .format(selectedDateTime!),
                         style: theme.textTheme.bodyMedium?.copyWith(
@@ -203,7 +204,7 @@ class _AddEventViewState extends State<AddEventView> {
                         ? Assets.icons.clockDark.svg(height: 24, width: 24)
                         : Assets.icons.clockLight.svg(height: 24, width: 24),
                     Text(
-                      "Event Time",
+                      AppStrings.eventTime,
                       style: theme.textTheme.titleMedium?.copyWith(
                         color: isDark
                             ? AppColors.mainTextColorDark
@@ -224,7 +225,7 @@ class _AddEventViewState extends State<AddEventView> {
                       },
                       child: Text(
                         selectedTime == null
-                            ? "Choose time"
+                            ? AppStrings.chooseTime
                             : DateFormat("hh:mm a").format(
                                 DateTime(
                                   2000,
@@ -250,7 +251,7 @@ class _AddEventViewState extends State<AddEventView> {
                     if (_formKey.currentState!.validate()) {
                       if (selectedDateTime == null || selectedTime == null) {
                         SnackBarService.showWarningMessage(
-                          "Please select event date and time",
+                          AppStrings.pleaseSelectDateAndTime,
                         );
                         return;
                       }
@@ -266,32 +267,27 @@ class _AddEventViewState extends State<AddEventView> {
                         title: _titleController.text,
                         description: _descriptionController.text,
                         selectedDate: combinedDateTime,
-                        // selectedTime: selectedTime!,
                       );
-
-                      /// json
-                      /// send data for database
-                      ///
 
                       EasyLoading.show();
                       FirestoreServices.addNewEvent(data).then((value) {
                         if (value) {
                           EasyLoading.dismiss();
                           SnackBarService.showSuccessMessage(
-                            "Event added successfully",
+                            AppStrings.eventAddedSuccess,
                           );
                           navigatorKey.currentState!.pop();
                         } else {
                           EasyLoading.dismiss();
                           SnackBarService.showErrorMessage(
-                            "Failed to add event",
+                            AppStrings.failedToAddEvent,
                           );
                         }
                       });
                     }
                   },
                   child: Text(
-                    "Add Event",
+                    AppStrings.addEvent,
                     style: theme.textTheme.titleMedium?.copyWith(
                       color: AppColors.white,
                     ),

@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:evently_app_c21/core/config/constants/app_strings.dart';
 import 'package:evently_app_c21/core/extension/padding_ext.dart';
 import 'package:evently_app_c21/core/firebase_utils/firestore_services.dart';
 import 'package:evently_app_c21/core/gen/assets.gen.dart';
@@ -8,7 +9,7 @@ import 'package:evently_app_c21/modules/layout/widgets/event_card_item.dart';
 import 'package:flutter/material.dart';
 
 class FavoriteView extends StatelessWidget {
-  const FavoriteView({Key? key}) : super(key: key);
+  const FavoriteView({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +18,7 @@ class FavoriteView extends StatelessWidget {
         spacing: 16,
         children: [
           AppTextFormField(
-            hintText: "Search for event",
+            hintText: AppStrings.searchForEvent,
             prefixIcon: Padding(
               padding: const EdgeInsets.all(12.0),
               child: Assets.icons.searchIcn.svg(),
@@ -27,10 +28,6 @@ class FavoriteView extends StatelessWidget {
             stream: FirestoreServices.getStreamFavoriteDataFromFirestore(),
 
             builder: (context, snapshot) {
-              /// 1- error
-              /// 2- wait
-              /// 3- success
-
               if (snapshot.connectionState == ConnectionState.waiting) {
                 return Center(child: CircularProgressIndicator());
               }
@@ -44,7 +41,7 @@ class FavoriteView extends StatelessWidget {
               }).toList();
 
               if (events.isEmpty) {
-                return Center(child: Text("No Events Yet"));
+                return Center(child: Text(AppStrings.noEventsYet));
               }
               return Expanded(
                 child: ListView.separated(
@@ -59,17 +56,6 @@ class FavoriteView extends StatelessWidget {
               );
             },
           ),
-          // Expanded(
-          //   child: ListView.separated(
-          //     itemBuilder: (context, index) {
-          //       return EventCardItem();
-          //     },
-          //     separatorBuilder: (context, index) {
-          //       return SizedBox(height: 16);
-          //     },
-          //     itemCount: 4,
-          //   ),
-          // ),
         ],
       ).setHorizontalPadding(context, 16, enableMediaQuery: false),
     );

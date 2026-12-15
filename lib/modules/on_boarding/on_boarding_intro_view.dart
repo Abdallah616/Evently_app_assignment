@@ -1,3 +1,4 @@
+import 'package:evently_app_c21/core/config/constants/app_strings.dart';
 import 'package:evently_app_c21/core/config/routing/app_routing_name.dart';
 import 'package:evently_app_c21/core/config/theme/app_colors.dart';
 import 'package:evently_app_c21/core/extension/padding_ext.dart';
@@ -125,7 +126,7 @@ class _OnBoardingIntroViewState extends State<OnBoardingIntroView> {
                                   border: Border.all(color: chipBorder),
                                 ),
                                 child: Text(
-                                  'Skip',
+                                  AppStrings.skip,
                                   style: theme.textTheme.bodyMedium?.copyWith(
                                     color: chipForeground,
                                     fontWeight: FontWeight.w600,
@@ -190,7 +191,7 @@ class _OnBoardingIntroViewState extends State<OnBoardingIntroView> {
             AppButtonWidget(
               onPressed: () => _onNext(pages.length),
               child: Text(
-                isLastPage ? 'Get Started' : 'Next',
+                isLastPage ? AppStrings.getStarted : AppStrings.next,
                 style: theme.textTheme.titleLarge?.copyWith(
                   color: AppColors.white,
                 ),

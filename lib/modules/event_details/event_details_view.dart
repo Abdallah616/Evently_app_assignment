@@ -1,3 +1,4 @@
+import 'package:evently_app_c21/core/config/constants/app_strings.dart';
 import 'package:evently_app_c21/core/config/routing/app_routing_name.dart';
 import 'package:evently_app_c21/core/config/theme/app_colors.dart';
 import 'package:evently_app_c21/core/extension/padding_ext.dart';
@@ -5,7 +6,6 @@ import 'package:evently_app_c21/core/firebase_utils/firestore_services.dart';
 import 'package:evently_app_c21/core/gen/assets.gen.dart';
 import 'package:evently_app_c21/core/services/snackbar_service.dart';
 import 'package:evently_app_c21/core/widgets/app_arrow_back_widget.dart';
-import 'package:evently_app_c21/core/widgets/app_button_widget.dart';
 import 'package:evently_app_c21/data_source/category_data.dart';
 import 'package:evently_app_c21/main.dart';
 import 'package:evently_app_c21/models/event_data_model.dart';
@@ -54,7 +54,7 @@ class _EventDetailsViewState extends State<EventDetailsView> {
       builder: (context) => AlertDialog(
         backgroundColor: isDark ? AppColors.backGroundDark : AppColors.white,
         title: Text(
-          "Delete Event",
+          AppStrings.deleteEvent,
           style: theme.textTheme.titleMedium?.copyWith(
             color: isDark
                 ? AppColors.mainTextColorDark
@@ -62,7 +62,7 @@ class _EventDetailsViewState extends State<EventDetailsView> {
           ),
         ),
         content: Text(
-          "Are you sure you want to delete this event?",
+          AppStrings.deleteEventConfirmation,
           style: theme.textTheme.bodyMedium?.copyWith(
             color: isDark
                 ? AppColors.mainTextColorDark
@@ -73,7 +73,7 @@ class _EventDetailsViewState extends State<EventDetailsView> {
           TextButton(
             onPressed: () => Navigator.pop(context, false),
             child: Text(
-              "Cancel",
+              AppStrings.cancel,
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: isDark
                     ? AppColors.mainTextColorDark
@@ -83,7 +83,7 @@ class _EventDetailsViewState extends State<EventDetailsView> {
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: Text("Delete", style: TextStyle(color: Colors.red)),
+            child: Text(AppStrings.delete, style: TextStyle(color: Colors.red)),
           ),
         ],
       ),
@@ -98,10 +98,10 @@ class _EventDetailsViewState extends State<EventDetailsView> {
     EasyLoading.dismiss();
 
     if (success) {
-      SnackBarService.showSuccessMessage("Event deleted successfully");
+      SnackBarService.showSuccessMessage(AppStrings.eventDeletedSuccess);
       navigatorKey.currentState!.pop();
     } else {
-      SnackBarService.showErrorMessage("Failed to delete event");
+      SnackBarService.showErrorMessage(AppStrings.failedToDeleteEvent);
     }
   }
 
@@ -120,7 +120,7 @@ class _EventDetailsViewState extends State<EventDetailsView> {
         centerTitle: true,
         leading: AppArrowBackWidget(),
         title: Text(
-          "Event details",
+          AppStrings.eventDetails,
           style: theme.textTheme.titleMedium?.copyWith(
             color: isDark
                 ? AppColors.mainTextColorDark
@@ -263,7 +263,7 @@ class _EventDetailsViewState extends State<EventDetailsView> {
               ),
 
               Text(
-                "Description",
+                AppStrings.description,
                 style: theme.textTheme.titleMedium?.copyWith(
                   color: isDark
                       ? AppColors.mainTextColorDark

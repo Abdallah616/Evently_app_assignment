@@ -1,3 +1,4 @@
+import 'package:evently_app_c21/core/config/constants/app_strings.dart';
 import 'package:evently_app_c21/core/config/routing/app_routing_name.dart';
 import 'package:evently_app_c21/core/config/theme/app_colors.dart';
 import 'package:evently_app_c21/core/extension/padding_ext.dart';
@@ -70,7 +71,7 @@ class OnBoardingView extends StatelessWidget {
                         ),
                       ),
                       child: Text(
-                        'English',
+                        AppStrings.english,
                         style: theme.textTheme.bodyMedium?.copyWith(
                           color: isEn
                               ? AppColors.white
@@ -98,7 +99,7 @@ class OnBoardingView extends StatelessWidget {
                         ),
                       ),
                       child: Text(
-                        'Arabic',
+                        AppStrings.arabic,
                         style: theme.textTheme.bodyMedium?.copyWith(
                           color: !isEn
                               ? AppColors.white

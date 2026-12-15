@@ -1,3 +1,4 @@
+import 'package:evently_app_c21/core/config/constants/app_strings.dart';
 import 'package:evently_app_c21/core/config/routing/app_routing_name.dart';
 import 'package:evently_app_c21/core/config/theme/app_colors.dart';
 import 'package:evently_app_c21/core/extension/padding_ext.dart';
@@ -45,40 +46,43 @@ class _SignUpViewState extends State<SignUpView> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               SizedBox(height: 30),
-              Text("Create your account", style: theme.textTheme.headlineSmall),
+              Text(
+                AppStrings.createAccount,
+                style: theme.textTheme.headlineSmall,
+              ),
               Column(
                 spacing: 16,
                 children: [
                   AppTextFormField(
                     controller: _nameController,
-                    hintText: "Enter your name",
+                    hintText: AppStrings.enterName,
                     prefixIcon: Padding(
                       padding: const EdgeInsets.all(8.0),
                       child: Assets.icons.userIcn.svg(),
                     ),
                     validator: (value) {
                       if (value == null || value.trim().isEmpty) {
-                        return "Name is required";
+                        return AppStrings.nameRequired;
                       }
                       return null;
                     },
                   ),
                   AppTextFormField(
                     controller: _emailController,
-                    hintText: "Enter your email",
+                    hintText: AppStrings.enterEmail,
                     prefixIcon: Padding(
                       padding: const EdgeInsets.all(8.0),
                       child: Assets.icons.smsIcn.svg(),
                     ),
                     validator: (value) {
                       if (value == null || value.trim().isEmpty) {
-                        return "Email is required";
+                        return AppStrings.emailRequired;
                       }
                       final emailRegex = RegExp(
                         r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$',
                       );
                       if (!emailRegex.hasMatch(value)) {
-                        return "Invalid email format";
+                        return AppStrings.invalidEmailFormat;
                       }
                       return null;
                     },
@@ -86,7 +90,7 @@ class _SignUpViewState extends State<SignUpView> {
                   AppTextFormField(
                     controller: _passwordController,
                     isPassword: true,
-                    hintText: "Enter your password",
+                    hintText: AppStrings.enterPassword,
                     maxLines: 1,
                     prefixIcon: Padding(
                       padding: const EdgeInsets.all(8.0),
@@ -94,13 +98,13 @@ class _SignUpViewState extends State<SignUpView> {
                     ),
                     validator: (value) {
                       if (value == null || value.trim().isEmpty) {
-                        return "Password is required";
+                        return AppStrings.passwordRequired;
                       }
                       final passwordRegex = RegExp(
                         r'^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&#^()_\-+=])[A-Za-z\d@$!%*?&#^()_\-+=]{8,}$',
                       );
                       if (!passwordRegex.hasMatch(value)) {
-                        return "Password must be at least 8 characters long and contain at least one uppercase letter, one lowercase letter, one digit, and one special character.";
+                        return AppStrings.passwordValidationMsg;
                       }
                       return null;
                     },
@@ -108,7 +112,7 @@ class _SignUpViewState extends State<SignUpView> {
                   AppTextFormField(
                     controller: _confirmPasswordController,
                     isPassword: true,
-                    hintText: "confirm your password",
+                    hintText: AppStrings.confirmPasswordHint,
                     maxLines: 1,
                     prefixIcon: Padding(
                       padding: const EdgeInsets.all(8.0),
@@ -116,10 +120,10 @@ class _SignUpViewState extends State<SignUpView> {
                     ),
                     validator: (value) {
                       if (value == null || value.trim().isEmpty) {
-                        return "Password is required";
+                        return AppStrings.passwordRequired;
                       }
                       if (value != _passwordController.text) {
-                        return "Passwords do not match";
+                        return AppStrings.passwordsDoNotMatch;
                       }
                       return null;
                     },
@@ -129,7 +133,6 @@ class _SignUpViewState extends State<SignUpView> {
               AppButtonWidget(
                 onPressed: () async {
                   if (_formKey.currentState!.validate()) {
-                    // Handle form submission here
                     final dataRequest = AuthDataRequest(
                       name: _nameController.text.trim(),
                       email: _emailController.text,
@@ -152,7 +155,7 @@ class _SignUpViewState extends State<SignUpView> {
                   }
                 },
                 child: Text(
-                  "Sign up",
+                  AppStrings.signUp,
                   style: theme.textTheme.titleLarge?.copyWith(
                     color: AppColors.white,
                   ),
@@ -163,7 +166,7 @@ class _SignUpViewState extends State<SignUpView> {
                 text: TextSpan(
                   children: [
                     TextSpan(
-                      text: "Already have an account ? ",
+                      text: AppStrings.alreadyHaveAccount,
                       style: theme.textTheme.bodyMedium?.copyWith(
                         color: AppColors.secTextColor,
                       ),
@@ -174,7 +177,7 @@ class _SignUpViewState extends State<SignUpView> {
                           Navigator.pop(context);
                         },
                         child: Text(
-                          "Login",
+                          AppStrings.login,
                           style: theme.textTheme.bodyMedium?.copyWith(
                             color: AppColors.primary,
                             decoration: TextDecoration.underline,
@@ -193,7 +196,7 @@ class _SignUpViewState extends State<SignUpView> {
                 children: [
                   Expanded(child: Divider(color: AppColors.stroke)),
                   Text(
-                    "OR",
+                    AppStrings.or,
                     style: theme.textTheme.titleMedium?.copyWith(
                       color: AppColors.primary,
                     ),
@@ -223,7 +226,7 @@ class _SignUpViewState extends State<SignUpView> {
                   children: [
                     Assets.icons.googleIcn.image(width: 24, height: 24),
                     Text(
-                      "Sign up with Google",
+                      AppStrings.signUpWithGoogle,
                       style: theme.textTheme.titleMedium?.copyWith(
                         color: isDark
                             ? AppColors.primaryDark

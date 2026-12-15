@@ -1,3 +1,4 @@
+import 'package:evently_app_c21/core/config/constants/app_strings.dart';
 import 'package:evently_app_c21/core/config/routing/app_routing_name.dart';
 import 'package:evently_app_c21/core/config/theme/app_colors.dart';
 import 'package:evently_app_c21/core/extension/padding_ext.dart';
@@ -41,7 +42,7 @@ class _SignInViewState extends State<SignInView> {
             children: [
               SizedBox(height: 30),
               Text(
-                "Login to your account",
+                AppStrings.loginToAccount,
                 style: theme.textTheme.headlineSmall,
               ),
               Column(
@@ -50,7 +51,7 @@ class _SignInViewState extends State<SignInView> {
                   AppTextFormField(
                     controller: _emailController,
                     maxLines: 1,
-                    hintText: "Enter your email",
+                    hintText: AppStrings.enterEmail,
                     prefixIcon: Padding(
                       padding: const EdgeInsets.all(8.0),
                       child: Assets.icons.smsIcn.svg(),
@@ -60,7 +61,7 @@ class _SignInViewState extends State<SignInView> {
                     controller: _passwordController,
                     isPassword: true,
                     maxLines: 1,
-                    hintText: "Enter your password",
+                    hintText: AppStrings.enterPassword,
                     prefixIcon: Padding(
                       padding: const EdgeInsets.all(8.0),
                       child: Assets.icons.lockIcn.svg(),
@@ -73,7 +74,7 @@ class _SignInViewState extends State<SignInView> {
                   Navigator.pushNamed(context, AppRoutingNames.forgotPassword);
                 },
                 child: Text(
-                  "Forget Password? ",
+                  AppStrings.forgetPasswordQuestion,
                   textAlign: TextAlign.end,
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: AppColors.primary,
@@ -99,8 +100,6 @@ class _SignInViewState extends State<SignInView> {
                     FirebaseAuthService.signIn(data).then((value) {
                       EasyLoading.dismiss();
                       if (value) {
-                        /// userRole = Manager
-                        ///
                         navigatorKey.currentState!.pushNamedAndRemoveUntil(
                           AppRoutingNames.layout,
                           (route) => false,
@@ -110,7 +109,7 @@ class _SignInViewState extends State<SignInView> {
                   }
                 },
                 child: Text(
-                  "Login",
+                  AppStrings.login,
                   style: theme.textTheme.titleLarge?.copyWith(
                     color: AppColors.white,
                   ),
@@ -122,7 +121,7 @@ class _SignInViewState extends State<SignInView> {
                 text: TextSpan(
                   children: [
                     TextSpan(
-                      text: "Don’t have an account ? ",
+                      text: AppStrings.dontHaveAccount,
                       style: theme.textTheme.bodyMedium?.copyWith(
                         color: AppColors.secTextColor,
                       ),
@@ -136,7 +135,7 @@ class _SignInViewState extends State<SignInView> {
                           );
                         },
                         child: Text(
-                          "Signup",
+                          AppStrings.signup,
                           style: theme.textTheme.bodyMedium?.copyWith(
                             color: AppColors.primary,
                             decoration: TextDecoration.underline,
@@ -156,7 +155,7 @@ class _SignInViewState extends State<SignInView> {
                 children: [
                   Expanded(child: Divider(color: AppColors.stroke)),
                   Text(
-                    "OR",
+                    AppStrings.or,
                     style: theme.textTheme.titleMedium?.copyWith(
                       color: AppColors.primary,
                     ),
@@ -187,7 +186,7 @@ class _SignInViewState extends State<SignInView> {
                   children: [
                     Assets.icons.googleIcn.image(width: 24, height: 24),
                     Text(
-                      "Login with Google",
+                      AppStrings.loginWithGoogle,
                       style: theme.textTheme.titleMedium?.copyWith(
                         color: isDark
                             ? AppColors.primaryDark

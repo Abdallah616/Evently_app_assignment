@@ -1,3 +1,4 @@
+import 'package:evently_app_c21/core/config/constants/app_strings.dart';
 import 'package:evently_app_c21/core/config/theme/app_colors.dart';
 import 'package:evently_app_c21/core/extension/padding_ext.dart';
 import 'package:evently_app_c21/core/firebase_utils/firestore_services.dart';
@@ -71,7 +72,7 @@ class _EditEventViewState extends State<EditEventView> {
         centerTitle: true,
         leading: AppArrowBackWidget(),
         title: Text(
-          "Edit event",
+          AppStrings.editEvent,
           style: theme.textTheme.titleMedium?.copyWith(
             color: isDark
                 ? AppColors.mainTextColorDark
@@ -137,7 +138,7 @@ class _EditEventViewState extends State<EditEventView> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      "Title",
+                      AppStrings.title,
                       style: theme.textTheme.titleMedium?.copyWith(
                         color: isDark
                             ? AppColors.mainTextColorDark
@@ -146,10 +147,10 @@ class _EditEventViewState extends State<EditEventView> {
                     ),
                     AppTextFormField(
                       controller: _titleController,
-                      hintText: "Event Title",
+                      hintText: AppStrings.eventTitleHint,
                       validator: (value) {
                         if (value == null || value.trim().isEmpty) {
-                          return "Title is required";
+                          return AppStrings.titleRequired;
                         }
                         return null;
                       },
@@ -162,7 +163,7 @@ class _EditEventViewState extends State<EditEventView> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      "Description",
+                      AppStrings.description,
                       style: theme.textTheme.titleMedium?.copyWith(
                         color: isDark
                             ? AppColors.mainTextColorDark
@@ -172,10 +173,10 @@ class _EditEventViewState extends State<EditEventView> {
                     AppTextFormField(
                       controller: _descriptionController,
                       maxLines: 5,
-                      hintText: "Event Description....",
+                      hintText: AppStrings.eventDescriptionHint,
                       validator: (value) {
                         if (value == null || value.trim().isEmpty) {
-                          return "Description is required";
+                          return AppStrings.descriptionRequired;
                         }
                         return null;
                       },
@@ -190,7 +191,7 @@ class _EditEventViewState extends State<EditEventView> {
                         ? Assets.icons.calendarDark.svg(height: 24, width: 24)
                         : Assets.icons.calendarLight.svg(height: 24, width: 24),
                     Text(
-                      "Event Date",
+                      AppStrings.eventDate,
                       style: theme.textTheme.titleMedium?.copyWith(
                         color: isDark
                             ? AppColors.mainTextColorDark
@@ -219,7 +220,7 @@ class _EditEventViewState extends State<EditEventView> {
                       },
                       child: Text(
                         selectedDateTime == null
-                            ? "Choose date"
+                            ? AppStrings.chooseDate
                             : DateFormat("MMM dd, yyyy")
                                   .format(selectedDateTime!),
                         style: theme.textTheme.bodyMedium?.copyWith(
@@ -239,7 +240,7 @@ class _EditEventViewState extends State<EditEventView> {
                         ? Assets.icons.clockDark.svg(height: 24, width: 24)
                         : Assets.icons.clockLight.svg(height: 24, width: 24),
                     Text(
-                      "Event Time",
+                      AppStrings.eventTime,
                       style: theme.textTheme.titleMedium?.copyWith(
                         color: isDark
                             ? AppColors.mainTextColorDark
@@ -262,7 +263,7 @@ class _EditEventViewState extends State<EditEventView> {
                       },
                       child: Text(
                         selectedTime == null
-                            ? "Choose time"
+                            ? AppStrings.chooseTime
                             : DateFormat("hh:mm a").format(
                                 DateTime(
                                   2000,
@@ -287,7 +288,7 @@ class _EditEventViewState extends State<EditEventView> {
                     if (_formKey.currentState!.validate()) {
                       if (selectedDateTime == null || selectedTime == null) {
                         SnackBarService.showWarningMessage(
-                          "Please select event date and time",
+                          AppStrings.pleaseSelectDateAndTime,
                         );
                         return;
                       }
@@ -318,19 +319,19 @@ class _EditEventViewState extends State<EditEventView> {
                             EasyLoading.dismiss();
                             if (value) {
                               SnackBarService.showSuccessMessage(
-                                "Event updated successfully",
+                                AppStrings.eventUpdatedSuccess,
                               );
                               navigatorKey.currentState!.pop(updatedEvent);
                             } else {
                               SnackBarService.showErrorMessage(
-                                "Failed to update event",
+                                AppStrings.failedToUpdateEvent,
                               );
                             }
                           });
                     }
                   },
                   child: Text(
-                    "Update event",
+                    AppStrings.updateEvent,
                     style: theme.textTheme.titleMedium?.copyWith(
                       color: AppColors.white,
                     ),

@@ -1,3 +1,4 @@
+import 'package:evently_app_c21/core/config/constants/app_strings.dart';
 import 'package:evently_app_c21/core/config/routing/app_routing_name.dart';
 import 'package:evently_app_c21/core/config/theme/app_colors.dart';
 import 'package:evently_app_c21/core/gen/assets.gen.dart';
@@ -52,7 +53,7 @@ class _LayoutViewState extends State<LayoutView> {
                 BlendMode.srcIn,
               ),
             ),
-            label: 'Home',
+            label: AppStrings.home,
           ),
           BottomNavigationBarItem(
             icon: Assets.icons.heartIcn.svg(),
@@ -62,7 +63,7 @@ class _LayoutViewState extends State<LayoutView> {
                 BlendMode.srcIn,
               ),
             ),
-            label: 'Favorite',
+            label: AppStrings.favorite,
           ),
           BottomNavigationBarItem(
             icon: Assets.icons.profileIcn.svg(),
@@ -72,7 +73,7 @@ class _LayoutViewState extends State<LayoutView> {
                 BlendMode.srcIn,
               ),
             ),
-            label: 'Profile',
+            label: AppStrings.profile,
           ),
         ],
       ),

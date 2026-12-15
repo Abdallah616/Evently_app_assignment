@@ -1,3 +1,4 @@
+import 'package:evently_app_c21/core/config/constants/app_strings.dart';
 import 'package:evently_app_c21/core/config/theme/app_colors.dart';
 import 'package:evently_app_c21/core/extension/padding_ext.dart';
 import 'package:evently_app_c21/core/gen/assets.gen.dart';
@@ -14,7 +15,7 @@ class ForgetPasswordView extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         leading: AppArrowBackWidget(),
-        title: Text("Forget Password"),
+        title: Text(AppStrings.forgetPassword),
       ),
       body: Column(
         spacing: 24,
@@ -22,7 +23,7 @@ class ForgetPasswordView extends StatelessWidget {
           Assets.images.forgetPasswordImg.image(),
           AppButtonWidget(
             child: Text(
-              "Reset Password",
+              AppStrings.resetPassword,
               style: theme.textTheme.titleLarge?.copyWith(
                 color: AppColors.white,
               ),

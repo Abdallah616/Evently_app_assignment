@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:evently_app_c21/core/config/constants/app_strings.dart';
 import 'package:evently_app_c21/core/config/theme/app_colors.dart';
 import 'package:evently_app_c21/core/extension/padding_ext.dart';
 import 'package:evently_app_c21/core/firebase_utils/firestore_services.dart';
@@ -32,7 +33,7 @@ class _HomeViewState extends State<HomeView> {
     final userName =
         (user?.displayName != null && user!.displayName!.trim().isNotEmpty)
         ? user.displayName!
-        : (user?.email?.split('@').first ?? 'User');
+        : (user?.email?.split('@').first ?? AppStrings.user);
     return SafeArea(
       child: Column(
         spacing: 24,
@@ -45,7 +46,7 @@ class _HomeViewState extends State<HomeView> {
               Row(
                 children: [
                   Text(
-                    "Welcome Back ✨",
+                    AppStrings.welcomeBack,
                     style: theme.textTheme.bodyMedium?.copyWith(
                       color: isDark
                           ? AppColors.secTextColorDark
@@ -64,7 +65,7 @@ class _HomeViewState extends State<HomeView> {
                       borderRadius: .circular(8),
                     ),
                     child: Text(
-                      currentLanguage == 'en' ? 'EN' : 'AR',
+                      currentLanguage == 'en' ? AppStrings.en : AppStrings.ar,
                       style: theme.textTheme.bodyMedium!.copyWith(
                         color: theme.colorScheme.onPrimary,
                         fontWeight: FontWeight.w600,
@@ -115,10 +116,6 @@ class _HomeViewState extends State<HomeView> {
             ),
 
             builder: (context, snapshot) {
-              /// 1- error
-              /// 2- wait
-              /// 3- success
-
               if (snapshot.connectionState == ConnectionState.waiting) {
                 return Center(child: CircularProgressIndicator());
               }
@@ -132,7 +129,7 @@ class _HomeViewState extends State<HomeView> {
               }).toList();
 
               if (events.isEmpty) {
-                return Center(child: Text("No Events Yet"));
+                return Center(child: Text(AppStrings.noEventsYet));
               }
               return Expanded(
                 child: ListView.separated(
@@ -148,42 +145,6 @@ class _HomeViewState extends State<HomeView> {
               );
             },
           ),
-          // FutureBuilder<List<EventDataModel>>(
-          //   future: FirestoreServices.getDataFromFirestore(
-          //     CategoryData.categories[selectedIndex].id,
-          //   ),
-          //   builder: (context, snapshot) {
-          //     /// 1- error
-          //     /// 2- wait
-          //     /// 3- success
-          //
-          //     if (snapshot.connectionState == ConnectionState.waiting) {
-          //       return Center(child: CircularProgressIndicator());
-          //     }
-          //
-          //     if (snapshot.hasError) {
-          //       return Text(snapshot.error.toString());
-          //     }
-          //
-          //     List<EventDataModel> events = snapshot.data ?? [];
-          //
-          //     if (events.isEmpty) {
-          //       return Center(child: Text("No Events Yet"));
-          //     }
-          //     return Expanded(
-          //       child: ListView.separated(
-          //         padding: .symmetric(horizontal: 16),
-          //         itemBuilder: (context, index) {
-          //           return EventCardItem(eventDataModel: events[index]);
-          //         },
-          //         separatorBuilder: (context, index) {
-          //           return SizedBox(height: 16);
-          //         },
-          //         itemCount: events.length,
-          //       ),
-          //     );
-          //   },
-          // ),
         ],
       ),
     );

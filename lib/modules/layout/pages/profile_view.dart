@@ -1,3 +1,4 @@
+import 'package:evently_app_c21/core/config/constants/app_strings.dart';
 import 'package:evently_app_c21/core/config/routing/app_routing_name.dart';
 import 'package:evently_app_c21/core/config/theme/app_colors.dart';
 import 'package:evently_app_c21/core/extension/padding_ext.dart';
@@ -24,7 +25,7 @@ class ProfileView extends StatelessWidget {
     final userName =
         (user?.displayName != null && user!.displayName!.trim().isNotEmpty)
         ? user.displayName!
-        : (user?.email?.split('@').first ?? 'User');
+        : (user?.email?.split('@').first ?? AppStrings.user);
     final userEmail = user?.email ?? '';
 
     final cardBg = isDark ? AppColors.scaffoldBackgroundDark : AppColors.white;
@@ -50,7 +51,7 @@ class ProfileView extends StatelessWidget {
                 ),
                 alignment: Alignment.center,
                 child: const Text(
-                  'ROUTE',
+                  AppStrings.route,
                   style: TextStyle(
                     color: AppColors.white,
                     fontSize: 24,
@@ -88,7 +89,7 @@ class ProfileView extends StatelessWidget {
               child: Row(
                 children: [
                   Text(
-                    'Dark mode',
+                    AppStrings.darkMode,
                     style: theme.textTheme.titleMedium?.copyWith(
                       color: titleColor,
                       fontWeight: FontWeight.w500,
@@ -125,7 +126,7 @@ class ProfileView extends StatelessWidget {
                 child: Row(
                   children: [
                     Text(
-                      'Language',
+                      AppStrings.language,
                       style: theme.textTheme.titleMedium?.copyWith(
                         color: titleColor,
                         fontWeight: FontWeight.w500,
@@ -167,7 +168,7 @@ class ProfileView extends StatelessWidget {
                 child: Row(
                   children: [
                     Text(
-                      'Logout',
+                      AppStrings.logout,
                       style: theme.textTheme.titleMedium?.copyWith(
                         color: titleColor,
                         fontWeight: FontWeight.w500,
@@ -215,12 +216,12 @@ class ProfileView extends StatelessWidget {
             spacing: 12,
             children: [
               Text(
-                'Select Language',
+                AppStrings.selectLanguage,
                 style: theme.textTheme.titleLarge?.copyWith(color: textColor),
               ),
               const SizedBox(height: 4),
               _LanguageOptionTile(
-                label: 'English',
+                label: AppStrings.english,
                 isSelected: currentLocale == 'en',
                 accentColor: accentBlue,
                 textColor: textColor,
@@ -230,7 +231,7 @@ class ProfileView extends StatelessWidget {
                 },
               ),
               _LanguageOptionTile(
-                label: 'العربية',
+                label: AppStrings.arabic,
                 isSelected: currentLocale == 'ar',
                 accentColor: accentBlue,
                 textColor: textColor,
