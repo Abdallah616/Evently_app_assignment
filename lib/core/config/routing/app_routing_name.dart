@@ -7,5 +7,6 @@ abstract class AppRoutingNames {
   static const String forgotPassword = '/forgot-password';
   static const String layout = '/layout';
   static const String addEvents = '/add_events';
-  static const String editEvent = '/edit_event';
+  static const String eventDetails = '/event-details';
+  static const String editEvent = '/edit-event';
 }

@@ -1,5 +1,8 @@
 import 'package:evently_app_c21/core/config/routing/app_routing_name.dart';
+import 'package:evently_app_c21/models/event_data_model.dart';
 import 'package:evently_app_c21/modules/add_event/add_event_view.dart';
+import 'package:evently_app_c21/modules/event_details/edit_event_view.dart';
+import 'package:evently_app_c21/modules/event_details/event_details_view.dart';
 import 'package:evently_app_c21/modules/forget_password/forget_password_view.dart';
 import 'package:evently_app_c21/modules/layout/pages/layout_view.dart';
 import 'package:evently_app_c21/modules/on_boarding/on_boarding_intro_view.dart';
@@ -57,6 +60,20 @@ abstract class AppRouter {
       case AppRoutingNames.onBoardingIntro:
         return MaterialPageRoute(
           builder: (context) => const OnBoardingIntroView(),
+          settings: settings,
+        );
+
+      case AppRoutingNames.eventDetails:
+        final eventData = settings.arguments as EventDataModel;
+        return MaterialPageRoute(
+          builder: (context) => EventDetailsView(eventDataModel: eventData),
+          settings: settings,
+        );
+
+      case AppRoutingNames.editEvent:
+        final eventData = settings.arguments as EventDataModel;
+        return MaterialPageRoute(
+          builder: (context) => EditEventView(eventDataModel: eventData),
           settings: settings,
         );
 

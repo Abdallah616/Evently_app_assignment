@@ -35,7 +35,9 @@ class OnBoardingView extends StatelessWidget {
                 height: 30,
                 color: theme.primaryColor,
               ),
-              Assets.images.onBoardingImg.image(),
+              isDark
+                  ? Assets.images.onBoardingDarkImg.image()
+                  : Assets.images.onBoardingImg.image(),
               Column(
                 spacing: 16,
                 crossAxisAlignment: CrossAxisAlignment.start,

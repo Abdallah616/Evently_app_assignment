@@ -7,9 +7,11 @@ import 'package:evently_app_c21/core/widgets/app_button_widget.dart';
 import 'package:evently_app_c21/core/widgets/app_text_form_field.dart';
 import 'package:evently_app_c21/main.dart';
 import 'package:evently_app_c21/models/auth_data_request.dart';
+import 'package:evently_app_c21/provider/settings_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:provider/provider.dart';
 
 class SignInView extends StatefulWidget {
   const SignInView({super.key});
@@ -26,6 +28,8 @@ class _SignInViewState extends State<SignInView> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final provider = Provider.of<SettingsProvider>(context);
+    final isDark = provider.isDark();
     return Scaffold(
       appBar: AppBar(title: Assets.images.eventlyLogo.image(width: 145)),
       body: SingleChildScrollView(
@@ -81,6 +85,9 @@ class _SignInViewState extends State<SignInView> {
               ),
               SizedBox(height: 24),
               AppButtonWidget(
+                backgroundColor: isDark
+                    ? AppColors.primaryDark
+                    : AppColors.primary,
                 onPressed: () {
                   if (_formKey.currentState!.validate()) {
                     final data = AuthDataRequest(
@@ -159,7 +166,9 @@ class _SignInViewState extends State<SignInView> {
               ),
               SizedBox(height: 12),
               AppButtonWidget(
-                backgroundColor: AppColors.white,
+                backgroundColor: isDark
+                    ? AppColors.backGroundDark
+                    : AppColors.primary,
                 onPressed: () async {
                   EasyLoading.show();
                   final response = await FirebaseAuthService.signInWithGoogle();

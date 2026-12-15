@@ -142,6 +142,10 @@ class $AssetsImagesGen {
   AssetGenImage get meetingImg =>
       const AssetGenImage('assets/images/meeting_img.png');
 
+  /// File path: assets/images/on_boarding_dark_img.png
+  AssetGenImage get onBoardingDarkImg =>
+      const AssetGenImage('assets/images/on_boarding_dark_img.png');
+
   /// File path: assets/images/on_boarding_img.png
   AssetGenImage get onBoardingImg =>
       const AssetGenImage('assets/images/on_boarding_img.png');
@@ -190,6 +194,7 @@ class $AssetsImagesGen {
     forgetPasswordImg,
     meetingDarkImg,
     meetingImg,
+    onBoardingDarkImg,
     onBoardingImg,
     onboardingDark1,
     onboardingDark2,

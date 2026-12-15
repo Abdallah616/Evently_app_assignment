@@ -75,15 +75,24 @@ abstract class FirestoreServices {
   }
 
   /// delete data from firestore [Delete]
-  static Future<void> deleteDataFromFirestore() async {
-    var collectionRef = _getCollectionRef();
+  static Future<bool> deleteDataFromFirestore(String eventID) async {
+    try {
+      var collectionRef = _getCollectionRef();
+      await collectionRef.doc(eventID).delete();
+      return true;
+    } catch (error) {
+      return false;
+    }
   }
 
   /// update data from firestore [Update]
-  static Future<void> updateDataFromFirestore(EventDataModel data) async {
+  static Future<bool> updateDataFromFirestore(EventDataModel data) async {
     try {
       var collectionRef = _getCollectionRef();
       await collectionRef.doc(data.eventID).update(data.toFirestore());
-    } catch (error) {}
+      return true;
+    } catch (error) {
+      return false;
+    }
   }
 }
